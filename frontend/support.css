@@ -1,0 +1,9 @@
+.atlas-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;padding:20px 12px;margin:16px 0 0;background:#fffdf5;border-top:1px solid #c9c5b9;letter-spacing:0}
+.atlas-footer a,#detail .policy{font:600 14px/1.6 Arial;color:#573c25;text-decoration:underline;text-underline-offset:3px;border:none;padding:0;background:none;box-shadow:none}
+.atlas-footer a:hover{color:#a33710}
+#support{display:grid;gap:14px}
+#support label{font-weight:bold}
+#support :is(input:not([type=checkbox]),textarea,select){display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:11px;background:white;border:1px solid;border-radius:6px;font:16px Arial}
+#support label:last-of-type{font-size:15px;font-weight:400}
+#support button{cursor:pointer;justify-self:start;font-size:16px}
+#support output{font-weight:bold}

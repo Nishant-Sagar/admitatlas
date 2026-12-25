@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from . import india, seo
+from . import blog, india, seo, site_pages
 from .discovery import build_router
 from .admin import router as admin_router
 from .leads import router
@@ -12,7 +12,9 @@ from .rates import router as rates_router
 app = FastAPI()
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.include_router(router)
+app.include_router(site_pages.router)
 app.include_router(admin_router)
+app.include_router(blog.router)
 app.include_router(rates_router)
 
 
@@ -34,15 +36,15 @@ def guide_data():
     return {
         "India": india.guides,
         "Abroad": [
-            ["🌎", "Destinations", "Compare six study destinations", [
-                [name, profile["intro"], profile["url"]]
+            ["🌎", "Destinations", "Compare eight study destinations", [
+                [name, profile["intro"], profile["url"], profile["scope"]]
                 for name, profile in destination_data["profiles"].items()
             ], "Study in the US", "https://educationusa.state.gov/"],
             ["🎓", "Course selection", "Choose a destination", [
-                ["Select a country", "Open Destinations to choose your country." ]
+                ["Select a destination", "Open Destinations to choose your destination." ]
             ], "View destinations", "#cards"],
             ["📝", "Applications", "Choose a destination", [
-                ["Select a country", "Open Destinations to choose your country."]
+                ["Select a destination", "Open Destinations to choose your destination."]
             ], "View destinations", "#cards"]
         ],
         "countries": {
@@ -57,7 +59,7 @@ def guide_data():
 
 reading_router, reading_paths, reading_links = build_router(guide_data(), destination_data["profiles"])
 app.include_router(reading_router)
-seo_router, page_meta = seo.create_router(guide_data(), reading_paths, reading_links)
+seo_router, page_meta = seo.create_router(guide_data(), reading_paths + site_pages.paths, reading_links)
 app.include_router(seo_router)
 
 
@@ -67,7 +69,12 @@ def guides():
         name: [section["sources"] for section in profile["sections"]]
         for name, profile in destination_data["profiles"].items()
     }
-    return guide_data() | {"seo": page_meta, "references": references}
+    return guide_data() | {"seo": page_meta, "references": references,
+        "actions": {
+            name: [section.get("action") for section in profile["sections"]]
+            for name, profile in destination_data["profiles"].items()
+        },
+    }
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).resolve().parents[1] / "frontend", html=True))

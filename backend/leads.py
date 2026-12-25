@@ -42,7 +42,7 @@ def capture(lead: Lead):
 
 class ApplicationRequest(Lead):
     track: Literal["Abroad"]
-    interest: Literal["United States", "United Kingdom", "Canada", "Australia", "Ireland", "New Zealand"]
+    interest: Literal["United States", "United Kingdom", "Canada", "Australia", "Ireland", "New Zealand", "Germany", "Dubai"]
     course: str = Field(min_length=2, max_length=120)
     institution: str = Field(max_length=120)
     intake: str = Field(max_length=50)
@@ -88,4 +88,27 @@ def request_quote(request: ServiceRequest):
                 request.model_dump())
     except sqlite3.Error:
         raise HTTPException(503, "Unable to save request")
+    return {"saved": True}
+
+
+class Contact(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    name: str = Field(min_length=2, max_length=80)
+    email: str = Field(max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    topic: Literal["Admissions", "Application help", "Services", "Cancellation or refund", "Privacy request", "Feedback"]
+    message: str = Field(min_length=10, max_length=1500)
+    consent: Literal["yes"]
+
+
+@router.post("/api/contact", status_code=201)
+def contact(request: Contact):
+    try:
+        with closing(sqlite3.connect(database)) as db, db:
+            db.execute("""CREATE TABLE IF NOT EXISTS contact_requests (
+                id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP,
+                name TEXT, email TEXT, topic TEXT, message TEXT, consent TEXT)""")
+            db.execute("""INSERT INTO contact_requests(name,email,topic,message,consent)
+                VALUES (:name,:email,:topic,:message,:consent)""", request.model_dump())
+    except sqlite3.Error:
+        raise HTTPException(503, "Unable to save message")
     return {"saved": True}

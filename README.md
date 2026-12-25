@@ -1,14 +1,15 @@
 # 🦊 AdmitAtlas
 
-Admission guidance for Indian students. AdmitAtlas covers engineering, medical and MBA admissions in India, and study abroad planning for six countries, in a site styled like a retro desktop.
+Admission guidance for Indian students. AdmitAtlas covers engineering, medical and MBA admissions in India, and study abroad planning for eight destinations, in a site styled like a retro desktop.
 
 ![AdmitAtlas home page](docs/screenshots/home.webp)
 
 ## Features
 
-- **Study guides** for India and for the US, UK, Canada, Australia, Ireland and New Zealand
+- **Study guides** for India and for the US, UK, Canada, Australia, Ireland, New Zealand, Germany and Dubai
+- **Blog** with admission articles
 - **Planning tools**: checklists, a budget planner and a currency calculator using European Central Bank rates
-- **Enquiry forms** for counselling, application help and paid services
+- **Enquiry forms** for counselling, application help, paid services and general contact
 - **Free templates** (SOP, LOR, resume and more) and links to official admissions sources
 - **Study break games**: five quizzes, three Sudoku puzzles, Pair finder and Number rush
 - **Admin dashboard** at `/admin` for viewing enquiries
@@ -148,12 +149,16 @@ backend/
   admin.py           Admin sign-in and dashboard
   seo.py             Page URLs, metadata and sitemap
   discovery.py       Full reading guides
+  site_pages.py      About, contact, FAQ and policy pages
+  blog.py            Blog pages
+  articles.json      Blog articles
   rates.py           Currency rates
   india.py           India guide content
   destinations.json  Study abroad content
 frontend/
   index.html         Main desktop and study planner
   games/             Quizzes, Sudoku and quick games
+  blog/              Blog styles and search
   resources/         Templates and official links
   services/          Paid admissions services
 docs/screenshots/    Images used in this README

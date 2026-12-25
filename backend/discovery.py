@@ -9,6 +9,7 @@ from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
 
 from .seo import SITE as origin
+from .site_pages import footer
 frontend = Path(__file__).resolve().parents[1] / "frontend"
 
 
@@ -47,6 +48,9 @@ def reading_page(path, title, intro, sections, planner, sources, profile=None):
         refs = profile["sections"][index]["sources"] if profile else []
         links = "".join(f"<li>{link(url, label)}</li>" for label, url in refs)
         evidence = f'<ul class="evidence">{links}</ul>' if links else ""
+        action = profile["sections"][index].get("action") if profile else None
+        if action:
+            paragraphs += f'<p><strong>Next step</strong> {escape(action)}</p>'
         blocks.append(f'<section id="{slug(heading)}"><h2>{escape(heading)}</h2>{paragraphs}{evidence}</section>')
     content = "".join(blocks)
     if profile:
@@ -56,7 +60,7 @@ def reading_page(path, title, intro, sections, planner, sources, profile=None):
     return f"""<!doctype html><html lang="en-IN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {metadata(path,title,description)}
-<link rel="stylesheet" href="/reading.css">
+<link rel="stylesheet" href="/reading.css"><link rel="stylesheet" href="/support.css">
 <header>{link('/', '🦊 AdmitAtlas')} {link('/resources/', 'Official resources')}</header>
 <script src="/reading.js?v=2" defer></script>
 <main><div class="windowbar"><strong>📖 Guide</strong>
@@ -67,7 +71,7 @@ def reading_page(path, title, intro, sections, planner, sources, profile=None):
 <a class="planner" href="{planner}">Open interactive guide →</a>
 {content}<h2>Official sources</h2><ul>{references}</ul>
 <p>Check the current admission cycle, eligibility and fees with the issuing authority before applying. AdmitAtlas provides guidance and cannot guarantee admission.</p>
-</article></main></html>"""
+</article>{footer}</main></html>"""
 
 
 def build_router(data, profiles):
@@ -85,11 +89,11 @@ def build_router(data, profiles):
             [("How does management quota admission work?", topics[1][1]), ("Which fees and documents should I check?", topics[2][1])],
             '/india/'+slug(name)+'/admission-consultancy', sources)
 
-    for name, intro, url in data["Abroad"][0][3]:
+    for name, intro, url, scope in data["Abroad"][0][3]:
         profile = profiles[name]
         sections = [(section["title"], "\n\n".join(section["paragraphs"])) for section in profile["sections"]]
         add('/guides/abroad/'+slug(name)+'/', 'Study in '+('the ' if name.startswith('United ') else '')+name,
-            intro, sections, '/abroad/destinations/'+slug(name), [(name+' study guidance',url)], profile)
+            scope + ". " + intro, sections, '/abroad/destinations/'+slug(name), [(name+' study guidance',url)], profile)
 
     def register(path, body):
         def page():

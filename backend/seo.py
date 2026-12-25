@@ -11,10 +11,10 @@ SITE = "https://admitatlas.co.in"
 FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
 HOME = (
     "College Admission Counselling & Study Abroad | AdmitAtlas",
-    "Admission counselling for engineering, medical and MBA programmes in India, plus study abroad guides for the US, UK, Canada, Australia, Ireland and New Zealand.",
+    "Admission counselling for engineering, medical and MBA programmes in India, plus study abroad guides for the US, UK, Canada, Australia, Ireland, New Zealand, Germany and Dubai.",
 )
 INDIA_INTRO = "Get admission counselling and explore management quota options for engineering, medical and MBA programmes."
-ABROAD_INTRO = "Compare six destinations, estimate costs and prepare your applications."
+ABROAD_INTRO = "Compare eight destinations, estimate costs and prepare your applications."
 INDIA_NAMES = {"Medical": "MBBS & BDS"}
 INDIA_TITLES = ["{} Admission Counselling in India", "{} Management Quota Admission in India", "{} Fees & Documents in India"]
 COUNTRY_TITLES = [
@@ -49,12 +49,12 @@ def build_pages(guides):
         for k, topic in enumerate(row[3]):
             add(["India", row[1], topic[0]], INDIA_TITLES[k].format(name), topic[0], topic[1], f"{name}: {topic[0]}")
     abroad = guides["Abroad"]
-    for country, copy, *_ in abroad[0][3]:
+    for country, copy, _, scope in abroad[0][3]:
         place = "the " + country if country.startswith("United") else country
-        add(["Abroad", abroad[0][1], country], f"Study in {place} for Indian Students", country, copy, f"Study in {place}")
+        add(["Abroad", abroad[0][1], country], f"Study in {place} for Indian Students", country, scope + ". " + copy, f"Study in {place}")
         for i, topics in enumerate(guides["countries"][country]):
             for k, (heading, text) in enumerate(topics):
-                add(["Abroad", abroad[i + 1][1], country, heading], COUNTRY_TITLES[i][k].format(place), heading, text, heading)
+                add(["Abroad", abroad[i + 1][1], country, heading], COUNTRY_TITLES[i][k].format(place), heading, scope + ". " + text, heading)
     return pages
 
 
@@ -146,7 +146,8 @@ def create_router(guides, reading_paths=(), reading_links=""):
 
     @router.api_route("/sitemap.xml", methods=["GET", "HEAD"])
     def sitemap():
-        urls = "".join(f"<url><loc>{SITE}{path}</loc></url>\n" for path in ["/", *pages, *reading_paths, "/resources/", "/services/", "/games/"])
+        from .blog import paths
+        urls = "".join(f"<url><loc>{SITE}{path}</loc></url>\n" for path in ["/", *pages, *reading_paths, *paths(), "/resources/", "/services/", "/games/"])
         return Response(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', media_type="application/xml")
 
     return router, {path: [p["title"], p["description"]] for path, p in pages.items()} | {"/": list(HOME)}

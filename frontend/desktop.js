@@ -58,7 +58,7 @@ function syncDestination(form){
    abroadLevel=form.elements.level.value
    course.onchange()
   }
-  field.replaceChildren(abroad?'Destination country (optional)':'Course',abroad?destination:course)
+  field.replaceChildren(abroad?'Study destination (optional)':'Course',abroad?destination:course)
  }
  form.elements.track.onchange=updateField
  updateField()
@@ -72,7 +72,7 @@ function leadForm(assisted=false,j,k){
  const mode=india?'india-'+j+'-'+k:assisted?'application':'counselling'
  const existing=$('#detail form')
  if(existing?.dataset.mode===mode && existing.dataset.destination===(key==='Abroad'?country:'India'))return show()
- $('#detail').innerHTML=`<h2>${assisted?"Apply through admitatlas":"Request counselling"}</h2>
+ $('#detail').innerHTML=`<h2>${assisted?"Request application help":"Request counselling"}</h2>
  <form>
  <label>Full name<input name="name" autocomplete="name" minlength="2" maxlength="80" required></label>
  <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
@@ -80,7 +80,8 @@ function leadForm(assisted=false,j,k){
  <label>Where would you like to study?<select name="track"><option>India</option><option>Abroad</option></select></label>
  <label>Study level<select name="level"><option>Undergraduate</option><option>Postgraduate</option><option>Doctorate</option><option>Undecided</option></select></label>
  <label>Course<select name="interest"><option>Engineering</option><option>Medical</option><option>MBA</option></select></label>
- <label><input type="checkbox" name="consent" value="yes" required> I agree that admitatlas may store my details and contact me by phone or email about counselling.</label>
+ <label><input type="checkbox" name="consent" value="yes" required> I agree that AdmitAtlas may store my details and contact me by phone or email about counselling.</label>
+ <small><a class="policy" href="/privacy-policy/" target="_blank">Privacy Policy</a> · <a class="policy" href="/terms/" target="_blank">Terms of Service</a></small>
  <output role="status"></output><button class="primary">Send request →</button></form>`
  const form=$('#detail form')
  form.dataset.mode=mode
@@ -102,7 +103,7 @@ function leadForm(assisted=false,j,k){
   <label>Course or subject<input name="course" minlength="2" maxlength="120" required></label>
   <label>University (optional)<input name="institution" maxlength="120"></label>
   <label>Preferred intake (optional)<input name="intake" placeholder="September 2027" maxlength="50"></label>`
-  form.elements.consent.nextSibling.textContent=' I agree that admitatlas may store my details, contact me and prepare my application. I’ll review it before authorising any submission.'
+  form.elements.consent.nextSibling.textContent=' I agree that AdmitAtlas may store my details, contact me and prepare my application. I’ll review it before authorising any submission.'
   form.querySelector('button').textContent='Request application help →'
  }
  show()

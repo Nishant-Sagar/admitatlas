@@ -1,6 +1,6 @@
 const currencies = {
  'United States':'USD','United Kingdom':'GBP',Canada:'CAD',
- Australia:'AUD',Ireland:'EUR','New Zealand':'NZD'
+ Australia:'AUD',Germany:'EUR',Dubai:'AED',Ireland:'EUR','New Zealand':'NZD'
 }
 
 async function mountConverter(box, destination){
@@ -23,7 +23,7 @@ async function mountConverter(box, destination){
   const planner=box.previousElementSibling
   planner.rate=rate
   planner.refresh()
-  const info=`1 ${code} ≈ ₹${rate.toFixed(4)} · ${fallback?'Last saved ':''}ECB rate, ${date} · Fees excluded`
+  const info=`1 ${code} ≈ ₹${rate.toFixed(4)} · ${fallback?'Last saved ':''}${code==='AED'?'ECB USD rate ÷ 3.6725 (AED peg)':'ECB rate'}, ${date} · Fees excluded`
   function update(from,to,multiplier){
    const result=from.valueAsNumber*multiplier
    const invalid=!from.validity.valid || (from.value && !Number.isFinite(result))
