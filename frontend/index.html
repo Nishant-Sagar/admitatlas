@@ -168,5 +168,19 @@ $('.primary').onclick=()=>guide(Math.max(0,done.indexOf(false)),true)
 tabs.forEach((t,i)=>t.onclick=()=>render(i))
 window.addEventListener('DOMContentLoaded',()=>fetch('/api/guides').then(r=>r.json()).then(d=>{data=d;const target=new URLSearchParams(location.search).get('destination')
  if(Object.hasOwn(d.countries,target)){country=target;routing=true;render(1);guide(1,true);routing=false;syncUrl(1,0,true)}
+ else if(location.hash==='#desktop'||location.hash==='#minimised'){
+  const saved=location.hash==='#minimised'&&sessionStorage.getItem('readingWindow')
+  openRoute(false)
+  desktop(false)
+  history.replaceState(null,'','/')
+  if(saved){
+   const guide=JSON.parse(saved)
+   const restoreGuide=document.createElement('button')
+   restoreGuide.textContent='▣ Resume '+guide.title
+   restoreGuide.style.cssText='position:fixed;bottom:16px;left:4vw;max-width:92vw;background:#ffce66;z-index:10'
+   restoreGuide.onclick=()=>location.assign(guide.path+'#resume')
+   document.body.append(restoreGuide)
+  }
+ }
  else openRoute(true)}).catch(()=>$('#cards').textContent='Unable to load guides. Please refresh.'))
 </script><script src="/desktop.js?v=11"></script></html>

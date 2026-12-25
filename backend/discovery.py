@@ -57,9 +57,13 @@ def reading_page(path, title, intro, sections, planner, sources, profile=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {metadata(path,title,description)}
 <link rel="stylesheet" href="/reading.css">
-<header><a id="back" href="/">← Back</a>{link('/', '🦊 AdmitAtlas')} {link('/resources/', 'Official resources')}</header>
-<script src="/reading.js" defer></script>
-<main><article><h1>{escape(title)}</h1><p>{escape(intro)}</p>
+<header>{link('/', '🦊 AdmitAtlas')} {link('/resources/', 'Official resources')}</header>
+<script src="/reading.js?v=2" defer></script>
+<main><div class="windowbar"><strong>📖 Guide</strong>
+<button id="min" title="Minimise to desktop" aria-label="Minimise">−</button>
+<button id="max" title="Maximise" aria-label="Maximise" aria-pressed="false">□</button>
+<a id="close" href="/#desktop" title="Close to desktop" aria-label="Close">×</a>
+</div><article><h1>{escape(title)}</h1><p>{escape(intro)}</p>
 <a class="planner" href="{planner}">Open interactive guide →</a>
 {content}<h2>Official sources</h2><ul>{references}</ul>
 <p>Check the current admission cycle, eligibility and fees with the issuing authority before applying. AdmitAtlas provides guidance and cannot guarantee admission.</p>
