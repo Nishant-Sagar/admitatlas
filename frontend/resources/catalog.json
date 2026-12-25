@@ -112,7 +112,7 @@
     "kind": "Web"
   },
   {
-    "title": "CAT 2026 notices and registration",
+    "title": "CAT notices and registration",
     "issuer": "Indian Institutes of Management",
     "group": "MBA",
     "kind": "Web",
@@ -138,5 +138,61 @@
     "group": "Study abroad",
     "url": "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
     "kind": "Web"
+  },
+  {
+    "title": "United States · University of Illinois Urbana-Champaign · Computer science master’s",
+    "issuer": "AdmitAtlas · Includes official sources",
+    "group": "Study abroad",
+    "kind": "Guide",
+    "url": "/guides/abroad/united-states/"
+  },
+  {
+    "title": "United Kingdom · UCAS · 2027 undergraduate entry",
+    "issuer": "AdmitAtlas · Includes official sources",
+    "group": "Study abroad",
+    "kind": "Guide",
+    "url": "/guides/abroad/united-kingdom/"
+  },
+  {
+    "title": "Canada · University of Waterloo · Undergraduate computer science",
+    "issuer": "AdmitAtlas · Includes official sources",
+    "group": "Study abroad",
+    "kind": "Guide",
+    "url": "/guides/abroad/canada/"
+  },
+  {
+    "title": "Australia · University of Melbourne · Master of Information Technology",
+    "issuer": "AdmitAtlas · Includes official sources",
+    "group": "Study abroad",
+    "kind": "Guide",
+    "url": "/guides/abroad/australia/"
+  },
+  {
+    "title": "Ireland · Trinity College Dublin · MSc Computer Science",
+    "issuer": "AdmitAtlas · Includes official sources",
+    "group": "Study abroad",
+    "kind": "Guide",
+    "url": "/guides/abroad/ireland/"
+  },
+  {
+    "title": "New Zealand · University of Auckland · Master of Information Technology",
+    "issuer": "AdmitAtlas · Includes official sources",
+    "group": "Study abroad",
+    "kind": "Guide",
+    "url": "/guides/abroad/new-zealand/"
+  },
+  {
+    "title": "Germany · German university applications · Indian qualifications",
+    "issuer": "AdmitAtlas · Includes official sources",
+    "group": "Study abroad",
+    "kind": "Guide",
+    "url": "/guides/abroad/germany/"
+  },
+  {
+    "title": "Dubai · Dubai campus comparison · Birmingham application example",
+    "issuer": "AdmitAtlas · Includes official sources",
+    "group": "Study abroad",
+    "kind": "Guide",
+    "url": "/guides/abroad/dubai/"
   }
 ]

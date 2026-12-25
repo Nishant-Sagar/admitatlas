@@ -19,7 +19,8 @@
               "Illinois · Professional MCS requirements",
               "https://siebelschool.illinois.edu/academics/graduate/professional-mcs/degree-reqs"
             ]
-          ]
+          ],
+          "action": "Sketch a 32-credit plan for both degrees and mark the four thesis credits on the MS plan."
         },
         {
           "title": "What matters more than a GRE booking?",
@@ -32,13 +33,14 @@
               "Illinois · Graduate application checklist",
               "https://siebelschool.illinois.edu/admissions/graduate/application-checklist"
             ]
-          ]
+          ],
+          "action": "Match each prerequisite to a course code on your transcript before ordering any test reports."
         },
         {
           "title": "Compare funding over the entire degree",
           "paragraphs": [
             "Suppose one offer costs USD 24,000 in tuition per semester for three terms and another costs USD 20,000 for four. The first totals USD 72,000, the second USD 80,000. These are hypothetical quotes. Add mandatory fees, health insurance and the months of housing for each schedule.",
-            "A USD 6,000 first-year award reduces the second total to USD 74,000 only once. Count a future assistantship only after you have written terms covering the stipend, tuition waiver, fees and duration."
+            "A one-time USD 6,000 scholarship brings the four-term tuition total to USD 74,000. That is still USD 2,000 more than the three-term offer. Count a future assistantship only after you have written terms covering the stipend, tuition waiver, fees and duration."
           ],
           "sources": []
         },
@@ -53,7 +55,8 @@
               "Illinois · Graduate application checklist",
               "https://siebelschool.illinois.edu/admissions/graduate/application-checklist"
             ]
-          ]
+          ],
+          "action": "Save the application checklist for the exact campus and delivery mode."
         },
         {
           "title": "What should go in the transcript and statement?",
@@ -66,7 +69,8 @@
               "Illinois · Graduate application checklist",
               "https://siebelschool.illinois.edu/admissions/graduate/application-checklist"
             ]
-          ]
+          ],
+          "action": "Open the final transcript PDF and find the grading legend without referring to another file."
         },
         {
           "title": "What does the funding letter actually cover?",
@@ -74,9 +78,11 @@
             "Read the admission and funding letters together. Highlight whether the award is guaranteed for every semester, what academic standing you must maintain and whether summer is included. Ask the department to quantify any tuition balance left after a waiver.",
             "If one school needs a deposit before another makes its funding decision, request an extension with a specific date. Keep the existing deadline on your calendar until the extension is confirmed."
           ],
-          "sources": []
+          "sources": [],
+          "action": "Calculate the tuition you owe in the first semester without funding."
         }
-      ]
+      ],
+      "scope": "University of Illinois Urbana-Champaign · Computer science master’s"
     },
     "United Kingdom": {
       "url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
@@ -88,7 +94,8 @@
             "A three-year BSc, a four-year BSc with a placement and a four-year integrated master’s can share a first year. Look at what fills the extra year. A placement involves time with an employer, while an integrated master’s adds advanced academic study.",
             "For a placement degree, ask whether students find their own employers, what support is available and which degree you finish if you do not secure a placement. Save the UCAS code for the specific version you want."
           ],
-          "sources": []
+          "sources": [],
+          "action": "Write down the UCAS codes for the standard and placement routes."
         },
         {
           "title": "How do I read a Class XII requirement?",
@@ -96,7 +103,8 @@
             "Use the university’s India page for your board and the course page for subject prerequisites. As an illustration, a course requiring 85% overall and 90% in Mathematics would still be a mismatch for an applicant with 91% overall and 84% in Mathematics.",
             "If the university names CBSE and CISCE but omits your state board, send the board name, grading scale and subject list to admissions. Ask how the average is calculated and whether your English mark is accepted separately."
           ],
-          "sources": []
+          "sources": [],
+          "action": "Send your exam board, maths subject code and predicted mark to the course admissions team."
         },
         {
           "title": "What does a placement year cost?",
@@ -109,15 +117,20 @@
         {
           "title": "Which UCAS deadline applies?",
           "paragraphs": [
-            "For 2027 entry, Oxford, Cambridge and most medicine, dentistry and veterinary courses had a 15 October 2026 deadline. For most other undergraduate courses the equal-consideration deadline is 13 January 2027 at 18:00 UK time, or 23:30 in India.",
+            "For 2027 entry, the universities of Oxford and Cambridge and most medicine, dentistry and veterinary courses had a 15 October 2026 deadline. For most other undergraduate courses the equal-consideration deadline is 13 January 2027 at 18:00 UK time, or 23:30 in India.",
             "Your reference must be included. If applying through school, ask when staff need your draft for review. If the published deadline has passed, check vacancies with the university before spending a choice. For a taught postgraduate degree, follow the department’s application instructions instead."
           ],
           "sources": [
             [
               "UCAS · January 2027 deadline",
               "https://www.ucas.com/events/2027-entry-deadline-for-all-undergraduate-courses-except-those-with-a-15-october-deadline-475546"
+            ],
+            [
+              "UCAS · October deadline for 2027 entry",
+              "https://www.ucas.com/events/2027-entry-deadline-for-the-universities-of-oxford-and-cambridge-and-most-courses-in-medicine-475536"
             ]
-          ]
+          ],
+          "action": "Set two reminders, one for the school reference and one for the UCAS submission deadline."
         },
         {
           "title": "How should I divide the UCAS statement?",
@@ -130,7 +143,8 @@
               "UCAS · Personal statement questions and limits",
               "https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement"
             ]
-          ]
+          ],
+          "action": "Paste each response into UCAS and check both the per-answer minimum and combined character count."
         },
         {
           "title": "How do I compare conditional offers?",
@@ -138,9 +152,11 @@
             "Translate each condition into a result you can check on marksheet day. Record the exact subject threshold, overall percentage, English requirement and date by which evidence must reach the university.",
             "An insurance choice with a lower overall mark but the same demanding maths threshold may provide little protection if maths is your least certain result. Test both offers against a realistic lower-score scenario before replying."
           ],
-          "sources": []
+          "sources": [],
+          "action": "Test your firm and insurance choices with a maths mark five points below your prediction."
         }
-      ]
+      ],
+      "scope": "UCAS · 2027 undergraduate entry"
     },
     "Canada": {
       "url": "https://www.educanada.ca/",
@@ -157,7 +173,8 @@
               "Waterloo · Work terms and study sequences",
               "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/co-op-and-regular"
             ]
-          ]
+          ],
+          "action": "Mark the study and work terms on a calendar and circle any months with two rent payments."
         },
         {
           "title": "Can I apply without school computer science?",
@@ -170,7 +187,8 @@
               "Waterloo · Computer science admissions and forms",
               "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/applying-admissions"
             ]
-          ]
+          ],
+          "action": "Confirm whether your exact Class XII mathematics course meets the published requirement."
         },
         {
           "title": "What if my first placement starts late?",
@@ -196,7 +214,8 @@
               "Waterloo · Computer science admissions and forms",
               "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/applying-admissions"
             ]
-          ]
+          ],
+          "action": "Save the OUAC receipt, then check the Waterloo portal for a separate form deadline."
         },
         {
           "title": "How can I make activities useful on the AIF?",
@@ -209,7 +228,8 @@
               "Waterloo · Computer science admissions and forms",
               "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/applying-admissions"
             ]
-          ]
+          ],
+          "action": "Choose one activity and record what changed because of your work, with dates and hours."
         },
         {
           "title": "Does the offer include co-op?",
@@ -222,9 +242,11 @@
               "Waterloo · Work terms and study sequences",
               "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/co-op-and-regular"
             ]
-          ]
+          ],
+          "action": "Find “co-op” or “regular” on the offer before estimating placement income."
         }
-      ]
+      ],
+      "scope": "University of Waterloo · Undergraduate computer science"
     },
     "Australia": {
       "url": "https://www.studyaustralia.gov.au/",
@@ -241,7 +263,8 @@
               "Melbourne · IT entry routes and supporting evidence",
               "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/entry-requirements/"
             ]
-          ]
+          ],
+          "action": "Compare the first two semesters of the 150-point and 200-point plans. Identify the subjects you expect to skip."
         },
         {
           "title": "Will my programming subject count?",
@@ -253,8 +276,13 @@
             [
               "Melbourne · IT entry routes and supporting evidence",
               "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/entry-requirements/"
+            ],
+            [
+              "Melbourne · Required programming syllabus",
+              "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/how-to-apply/"
             ]
-          ]
+          ],
+          "action": "Request the official programming syllabus for the year you took the course."
         },
         {
           "title": "How much does an extra semester change the price?",
@@ -275,7 +303,8 @@
               "Melbourne · Application instructions",
               "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/how-to-apply/"
             ]
-          ]
+          ],
+          "action": "Match the intake on the application receipt to the start date you requested."
         },
         {
           "title": "How do I prove relevant employment?",
@@ -288,7 +317,8 @@
               "Melbourne · IT entry routes and supporting evidence",
               "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/entry-requirements/"
             ]
-          ]
+          ],
+          "action": "Check the employment letter against your CV for exact dates and weekly hours."
         },
         {
           "title": "What if the offer is longer than expected?",
@@ -301,9 +331,11 @@
               "Melbourne · Application instructions",
               "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/how-to-apply/"
             ]
-          ]
+          ],
+          "action": "Get a list of remaining subjects before budgeting for the shorter route."
         }
-      ]
+      ],
+      "scope": "University of Melbourne · Master of Information Technology"
     },
     "Ireland": {
       "url": "https://www.educationinireland.com/",
@@ -320,7 +352,8 @@
               "Trinity · MSc entry criteria, programming test and application links",
               "https://www.tcd.ie/scss/courses/postgraduate/computer-science/application-requirements/"
             ]
-          ]
+          ],
+          "action": "Match each shortlisted strand to a project and a module that prepares you for it."
         },
         {
           "title": "What does Trinity expect from an Indian applicant?",
@@ -333,7 +366,8 @@
               "Trinity · MSc entry criteria, programming test and application links",
               "https://www.tcd.ie/scss/courses/postgraduate/computer-science/application-requirements/"
             ]
-          ]
+          ],
+          "action": "Practise your solution in one accepted language and test it on an empty list."
         },
         {
           "title": "What does a full year in Dublin cost?",
@@ -354,7 +388,8 @@
               "Trinity · MSc entry criteria, programming test and application links",
               "https://www.tcd.ie/scss/courses/postgraduate/computer-science/application-requirements/"
             ]
-          ]
+          ],
+          "action": "Confirm the strand name in the portal before paying the application fee."
         },
         {
           "title": "What will help someone assess my degree?",
@@ -367,7 +402,8 @@
               "Trinity · MSc entry criteria, programming test and application links",
               "https://www.tcd.ie/scss/courses/postgraduate/computer-science/application-requirements/"
             ]
-          ]
+          ],
+          "action": "Annotate your project summary with the code you personally implemented."
         },
         {
           "title": "What should I settle before accepting?",
@@ -375,9 +411,11 @@
             "Confirm the strand, any outstanding result or language condition, deposit due date and whether the deposit reduces the tuition balance. If two offers arrive weeks apart, compare the cost of declining after paying each deposit.",
             "Ask when you must be on campus for project work and when the final assessment takes place. Compare those dates with the end of your housing contract before booking a return flight."
           ],
-          "sources": []
+          "sources": [],
+          "action": "Compare your lease end date with the last required day on campus."
         }
-      ]
+      ],
+      "scope": "Trinity College Dublin · MSc Computer Science"
     },
     "New Zealand": {
       "url": "https://www.universitiesnz.ac.nz/international-students",
@@ -387,7 +425,7 @@
           "title": "Which qualification fits your previous degree?",
           "paragraphs": [
             "A postgraduate diploma and a master’s can both involve 120 credits. The distinction is the level of the work. NZQA sets a minimum of 72 credits at level 8 or higher for a postgraduate diploma. A master’s must include at least 40 credits at level 9. If you hope to do a PhD, find out how much supervised research the programme includes before choosing by duration alone.",
-            "At the University of Auckland, the Master of Information Technology includes a ten-week internship. An IT-related bachelor’s can lead to the 180-point route. A graduate changing fields from commerce can consider the 240-point route. The 120-point route requires relevant postgraduate study after the bachelor’s. These are entry routes into one degree, not three options everyone can freely choose."
+            "At the University of Auckland, the Master of Information Technology includes a ten-week internship. An IT-related bachelor’s can lead to the 180-point route. A graduate changing fields from commerce can consider the 240-point route. For overseas applicants, the 120-point route requires a year of postgraduate study in an IT-related field after the bachelor’s. These are entry routes into one degree, not three options everyone can freely choose."
           ],
           "sources": [
             [
@@ -402,7 +440,8 @@
               "NZQA · Master’s degree",
               "https://www2.nzqa.govt.nz/qualifications-and-standards/about-qualifications-and-credentials/masters-degree/"
             ]
-          ]
+          ],
+          "action": "Ask Auckland which point total applies to your degree and save its reply."
         },
         {
           "title": "Does my Indian degree meet Auckland’s requirements?",
@@ -415,7 +454,8 @@
               "Auckland · IT routes, grades, tuition and 2027 dates",
               "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-information-technology-minfotech.html"
             ]
-          ]
+          ],
+          "action": "Enter your original grading scale in the GPE calculator and check each language band separately."
         },
         {
           "title": "How much should I plan for in the first year?",
@@ -436,9 +476,9 @@
           ]
         },
         {
-          "title": "Can I still start in 2027?",
+          "title": "Which 2027 Auckland intake fits my route?",
           "paragraphs": [
-            "For Auckland’s IT master’s, the published Semester One deadline was 8 December 2026 for a 1 March 2027 start. Semester Two applications close on 4 July 2027 for a 19 July start. Late applications depend on availability. The November intake is restricted to the 240-point route.",
+            "For Auckland’s IT master’s, the published Semester One deadline was 8 December 2026 for a 1 March 2027 start. Semester Two applications close on 4 July 2027 for a 19 July start. Late applications depend on availability. The late-year intake is restricted to the 240-point route.",
             "The July dates leave only 15 days between closing and teaching. Apply early enough to resolve academic conditions and arrange your visa. Use Auckland’s postgraduate application portal, choose the programme and intake, then check the outstanding tasks after submission. Save the student ID from the acknowledgement email."
           ],
           "sources": [
@@ -450,7 +490,8 @@
               "Auckland · Apply for postgraduate study",
               "https://www.auckland.ac.nz/en/study/applications-and-admissions/how-to-apply/postgraduate-admission/postgraduate-applications.html"
             ]
-          ]
+          ],
+          "action": "Record the closing date and teaching start for the same semester and entry route."
         },
         {
           "title": "What evidence should I collect in India?",
@@ -467,7 +508,8 @@
               "Immigration New Zealand · Living funds and bank evidence",
               "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/student-fund-requirements/"
             ]
-          ]
+          ],
+          "action": "Match each large deposit with evidence of its origin before submitting financial records."
         },
         {
           "title": "What should I resolve before paying?",
@@ -484,9 +526,205 @@
               "Immigration New Zealand · Fee Paying Student Visa",
               "https://www.immigration.govt.nz/visas/fee-paying-student-visa/"
             ]
-          ]
+          ],
+          "action": "Ask for a semester-by-semester study plan showing the remaining points."
         }
-      ]
+      ],
+      "scope": "University of Auckland · Master of Information Technology"
+    },
+    "Germany": {
+      "url": "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/",
+      "intro": "Compare the teaching language, subject requirements and semester costs of German programmes. Check early whether you need a preliminary document review before applying.",
+      "sections": [
+        {
+          "title": "Can I complete the course in English?",
+          "paragraphs": [
+            "Start with the DAAD programme search. Compare two degrees at the same level and open the module handbook for each.",
+            "For a data science degree, check the teaching and exam language of compulsory statistics modules. Ask whether your preferred electives and internships require German."
+          ],
+          "sources": [
+            [
+              "DAAD international programme search",
+              "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/"
+            ]
+          ],
+          "action": "Find the exam language for one compulsory module in the module handbook."
+        },
+        {
+          "title": "How does my qualification match?",
+          "paragraphs": [
+            "For a bachelor’s course, ask whether your school qualification allows direct entry or whether you need a preparatory route.",
+            "For a master’s, match your transcript to each required subject. If the department asks for mathematics credits, send the syllabuses for courses whose titles do not clearly describe the content."
+          ],
+          "sources": [
+            [
+              "uni-assist application steps",
+              "https://www.uni-assist.de/en/how-to-apply/"
+            ],
+            [
+              "uni-assist · Documents for Indian qualifications",
+              "https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/in/"
+            ]
+          ],
+          "action": "Send the admissions office a table of required credits and your corresponding subjects."
+        },
+        {
+          "title": "What will two semesters cost?",
+          "paragraphs": [
+            "Look up tuition for your programme and applicant category. Record the semester contribution separately, even if tuition is zero.",
+            "Enter both semesters of tuition in the calculator. Put semester contributions and insurance in annual extras. Check whether the contribution includes local transport before budgeting for a pass.",
+            "For example, if tuition is zero and the contribution is EUR 320 each semester, enter 0 under tuition and EUR 640 under annual extras before adding other charges. This is a calculation example. Use the invoice for your campus."
+          ],
+          "sources": [
+            [
+              "DAAD guide to study and living costs",
+              "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/"
+            ]
+          ]
+        },
+        {
+          "title": "Who receives my application?",
+          "paragraphs": [
+            "Follow the university instructions for your exact intake. Check whether to apply directly, submit through uni-assist or request a preliminary review document (VPD).",
+            "For a VPD, uni-assist advises starting at least eight weeks before the university deadline. Processing usually takes four to six weeks. After you receive the VPD, submit it with your application to the university before its deadline."
+          ],
+          "sources": [
+            [
+              "How a VPD works",
+              "https://www.uni-assist.de/en/how-to-apply/plan-your-application/vpd/"
+            ]
+          ],
+          "action": "If a VPD is required, mark the date eight weeks before the university deadline."
+        },
+        {
+          "title": "Which records should I prepare?",
+          "paragraphs": [
+            "Use the country instructions for the place where you earned each qualification. Check whether your Indian academic records require an APS certificate and which documents need certified translations.",
+            "If you have a digitally sealed APS certificate, upload the original file to My assist. Merging it with your marksheets can invalidate the seal. For a degree, include the university grading rules showing the minimum result for graduation."
+          ],
+          "sources": [
+            [
+              "uni-assist application steps",
+              "https://www.uni-assist.de/en/how-to-apply/"
+            ],
+            [
+              "uni-assist · Documents for Indian qualifications",
+              "https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/in/"
+            ]
+          ],
+          "action": "Check that the digitally sealed APS file opens separately from your transcript."
+        },
+        {
+          "title": "What happens after admission?",
+          "paragraphs": [
+            "Read the offer for an acceptance deadline and a separate enrolment deadline. Ask how to submit any final transcript that will arrive later.",
+            "Confirm the first semester payment and housing start date. Keep the cash required for a refundable rental deposit separate from recurring expenses."
+          ],
+          "sources": [
+            [
+              "DAAD guide to study and living costs",
+              "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/"
+            ]
+          ],
+          "action": "Write down the enrolment deadline and the last day to pay the semester contribution."
+        }
+      ],
+      "scope": "German university applications · Indian qualifications"
+    },
+    "Dubai": {
+      "url": "https://web.khda.gov.ae/en/Education-Directory/Higher-Education",
+      "intro": "Explore Dubai campuses in the United Arab Emirates. Compare the degrees taught locally, travel time and fees in dirhams, then follow a Dubai campus application example.",
+      "sections": [
+        {
+          "title": "Is my course offered in Dubai?",
+          "paragraphs": [
+            "Find the institution in Dubai’s KHDA directory. Check the campus address and open the local course page for your intended intake.",
+            "If you are comparing branch campuses, ask which institution awards the degree and which modules run in Dubai. Confirm where you would complete any placement or lab work."
+          ],
+          "sources": [
+            [
+              "KHDA university directory",
+              "https://web.khda.gov.ae/en/Education-Directory/Higher-Education"
+            ]
+          ],
+          "action": "Confirm in writing that your chosen specialisation runs at the Dubai campus."
+        },
+        {
+          "title": "Can I start in year one?",
+          "paragraphs": [
+            "Use the Dubai campus entry requirements for your school board and intended degree. Compare direct entry with a foundation route if the university offers one.",
+            "For example, ask whether your Class XII mathematics result satisfies a computing prerequisite and which English evidence the admissions team accepts."
+          ],
+          "sources": [
+            [
+              "University of Birmingham Dubai application guide",
+              "https://www.birmingham.ac.uk/dubai/study/apply"
+            ],
+            [
+              "Birmingham Dubai · Foundation and direct entry requirements",
+              "https://www.birmingham.ac.uk/dubai/study/apply/entry-requirements"
+            ]
+          ],
+          "action": "Ask for the progression marks needed to move from foundation to year one."
+        },
+        {
+          "title": "How much should I budget in AED?",
+          "paragraphs": [
+            "Compare fees in UAE dirhams for the same academic year. Ask whether the figure covers the whole year or depends on the number of credits you take.",
+            "Compare residence fees with a rental plus daily travel to campus. Add insurance, flights and any university service charges once. Deduct only scholarships confirmed for that year.",
+            "For example, compare a room near campus at AED 3,000 a month with one at AED 2,400 plus AED 400 for transport. Over ten months the second option saves AED 2,000. Check how many months each contract bills before using this comparison."
+          ],
+          "sources": [
+            [
+              "KHDA university directory",
+              "https://web.khda.gov.ae/en/Education-Directory/Higher-Education"
+            ]
+          ]
+        },
+        {
+          "title": "Which admissions portal should I use?",
+          "paragraphs": [
+            "For example, the University of Birmingham Dubai directs applicants to its online admissions portal. Start on the Dubai site and check the location and intake before submitting.",
+            "Other institutions have their own processes. Save the confirmation and applicant number from the university you applied to."
+          ],
+          "sources": [
+            [
+              "University of Birmingham Dubai application guide",
+              "https://www.birmingham.ac.uk/dubai/study/apply"
+            ]
+          ],
+          "action": "Check the campus name on your confirmation email before booking accommodation."
+        },
+        {
+          "title": "Can I apply before final results?",
+          "paragraphs": [
+            "For undergraduate and foundation applications, Birmingham Dubai allows Grade 12 applicants to use predicted grades or first-term results. Find the deadline for your final transcript in the offer. For postgraduate entry, use the separate degree document list.",
+            "Prepare a checklist for transcripts, English evidence and identity documents. Ask the university whether it needs attestation for your qualification before enrolment."
+          ],
+          "sources": [
+            [
+              "University of Birmingham Dubai application guide",
+              "https://www.birmingham.ac.uk/dubai/study/apply"
+            ]
+          ],
+          "action": "Save the final-results deadline and upload instructions beside your predicted grades."
+        },
+        {
+          "title": "What do I need to secure my place?",
+          "paragraphs": [
+            "Check the campus, start date and any academic conditions on your offer. Ask when your deposit is due and how it is credited against tuition.",
+            "Get the refund terms in writing. If you have a scholarship, ask what grades or course load you need to keep it in later years."
+          ],
+          "sources": [
+            [
+              "University of Birmingham Dubai application guide",
+              "https://www.birmingham.ac.uk/dubai/study/apply"
+            ]
+          ],
+          "action": "Subtract any credited deposit from your first invoice and check the remaining balance."
+        }
+      ],
+      "scope": "Dubai campus comparison · Birmingham application example"
     }
   },
   "steps": [

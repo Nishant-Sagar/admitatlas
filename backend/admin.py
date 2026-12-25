@@ -40,6 +40,10 @@ def registrations():
             queries.append("""SELECT id, created, name, email, phone, level, track,
                 'Service' AS kind, service AS interest, interest AS course, '' AS institution, '' AS intake
                 FROM service_requests""")
+        if "contact_requests" in tables:
+            queries.append("""SELECT id, created, name, email, '' AS phone, 'Support' AS level,
+                'General' AS track, 'Contact' AS kind, topic AS interest, message AS course,
+                '' AS institution, '' AS intake FROM contact_requests""")
         if not queries:
             return []
         return db.execute(" UNION ALL ".join(queries) + " ORDER BY created DESC, id DESC").fetchall()
@@ -47,10 +51,11 @@ def registrations():
 
 def render_row(row):
     r = {key: escape(str(row[key] or "")) for key in row.keys()}
+    phone = f'<a href="tel:{r["phone"]}">{r["phone"]}</a>' if r["phone"] else ""
     details = "<br>".join(r[k] for k in ("interest", "course", "institution", "intake") if r[k])
     return f"""<tr data-kind="{r['kind']}" data-track="{r['track']}">
       <td><strong>{r['name']}</strong><a href="mailto:{r['email']}">{r['email']}</a>
-      <a href="tel:{r['phone']}">{r['phone']}</a></td>
+      {phone}</td>
       <td><b>{r['kind']}</b><div>{r['track']} · {r['level']}</div></td>
       <td>{details or '—'}</td>
       <td><time datetime="{r['created'].replace(' ', 'T')}Z">{r['created']} UTC</time></td>

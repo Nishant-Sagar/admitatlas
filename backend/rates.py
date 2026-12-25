@@ -23,6 +23,8 @@ def rates():
                 quotes = {n.attrib['currency']: float(n.attrib['rate']) for n in day}
                 quotes['EUR'] = 1
                 inr = {code: quotes['INR'] / quotes[code] for code in ('USD','GBP','CAD','AUD','EUR','NZD')}
+                # Midpoint of the UAE central bank USD buying and selling rates.
+                inr["AED"] = inr["USD"] / 3.6725
                 snapshot = dict(date=day.attrib['time'], rates=inr, fallback=False)
                 refresh_at = monotonic() + 3600
             except (OSError, ElementTree.ParseError, ValueError, KeyError, StopIteration, ZeroDivisionError):

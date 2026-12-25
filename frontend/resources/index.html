@@ -26,16 +26,16 @@ b{font:bold 13px monospace;border:1px solid;padding:11px 6px;border-radius:5px;b
 a:hover{background:#ffdf95}
 @media(max-width:580px){article{display:grid;grid-template-columns:55px 1fr;gap:8px 12px}.download{grid-column:2;justify-self:start}#all{margin:8px 0}}
 </style>
-<header><a href="/">🦊 AdmitAtlas</a><a href="/">← Study guides</a></header>
+<link rel="stylesheet" href="/support.css"><header><a href="/">🦊 AdmitAtlas</a><a href="/">← Study guides</a></header>
 <main><div class="bar">📂 Resources<a href="/" aria-label="Close resources">×</a></div>
 <div id="view"><h1>Templates &amp; resources</h1>
-<p>Download free, editable Word templates or browse official admissions links. Check the year before using a form. <a href="/services/">Explore paid services →</a></p>
+<p>Download free, editable Word templates or browse official admissions links. Match the year on each bulletin to your exam. For example, the 2026 counselling rules cover that cycle only. Use the publisher page for newer notices. <a href="/services/">Explore paid services →</a></p>
 <input type="search" aria-label="Search resources" placeholder="Search SOP, resume, JEE, visa…">
-<nav aria-label="Filter resources"></nav><p id="count" role="status"></p><div id="files"></div></div></main>
+<nav aria-label="Filter resources"></nav><p id="count" role="status"></p><div id="files"></div></div><footer class="atlas-footer" aria-label="Information and support"><a href="/about/">About AdmitAtlas</a><a href="/contact/">Contact us</a><a href="/faq/">FAQs</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/cancellation-refund/">Cancellation &amp; Refund</a></footer></main>
 <script>
 const search=document.querySelector('input'),nav=document.querySelector('nav')
 let filter=location.hash==='#templates'?'Templates':'All'
-fetch('catalog.json?v=templates').then(r=>r.json()).then(items=>{
+fetch('catalog.json?v=guides').then(r=>r.json()).then(items=>{
  function display(){
   const list=items.filter(x=>(filter==='All'||x.group===filter)&&
    [x.title,x.issuer,x.group,x.kind].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
@@ -44,7 +44,7 @@ fetch('catalog.json?v=templates').then(r=>r.json()).then(items=>{
   document.querySelector('#files').innerHTML=list.map(x=>
    x.group==='Templates'?
    `<article><b class="xlsx">DOCX</b><div><h2>${x.title}</h2><p>AdmitAtlas · Free editable template</p></div><a class="download" download href="${x.url}" aria-label="Download ${x.title}">Download ↓</a></article>`:
-   `<article><b class="${x.kind}">${x.kind}</b><div><h2>${x.title}</h2><p>${x.issuer} · ${x.source?'<a target="_blank" rel="noopener noreferrer" href="'+x.source+'">Publisher page ↗</a>':new URL(x.url).hostname}</p></div><a class="download" target="_blank" rel="noopener noreferrer" href="${x.url}" aria-label="Open ${x.title}">Open ↗</a></article>`
+   `<article><b class="${x.kind}">${x.kind}</b><div><h2>${x.title}</h2><p>${x.issuer} · ${x.source?'<a target="_blank" rel="noopener noreferrer" href="'+x.source+'">Publisher page ↗</a>':x.kind==='Guide'?'Course, cost and application checklist':new URL(x.url).hostname}</p></div><a class="download" target="_blank" rel="noopener noreferrer" href="${x.url}" aria-label="Open ${x.title}">Open ↗</a></article>`
   ).join('')
  }
  for(const name of ['All','Templates','Engineering','Medical','MBA','Study abroad']){

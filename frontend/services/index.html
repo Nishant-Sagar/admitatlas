@@ -26,7 +26,7 @@ output:empty{display:none}
 #view a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:610px){#catalog,form{grid-template-columns:minmax(0,1fr)}}
 </style>
-<header><a href="/">🦊 AdmitAtlas</a><a href="/resources/#templates">Free templates</a></header>
+<link rel="stylesheet" href="/support.css"><header><a href="/">🦊 AdmitAtlas</a><a href="/resources/#templates">Free templates</a></header>
 <main>
 <div class="bar">💼 Services<a href="/" aria-label="Close services">×</a></div>
 <div id="view">
@@ -35,7 +35,7 @@ output:empty{display:none}
 <a href="/resources/#templates">Start with a free Word template →</a>
 <section id="catalog">Loading services…</section>
 </div>
-</main>
+<footer class="atlas-footer" aria-label="Information and support"><a href="/about/">About AdmitAtlas</a><a href="/contact/">Contact us</a><a href="/faq/">FAQs</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/cancellation-refund/">Cancellation &amp; Refund</a></footer></main>
 <dialog aria-labelledby="title">
 <div class="row"><h2 id="title">Request a quote</h2><button aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
 <p id="selection"></p>
@@ -46,7 +46,7 @@ output:empty{display:none}
 <label>Study location<select name="track" required><option value="">Select location</option><option>India</option><option>Abroad</option></select></label>
 <label>Study level<select name="level"><option>Undecided</option><option>Undergraduate</option><option>Postgraduate</option><option>Doctorate</option></select></label>
 <label>Course or deadline (optional)<input name="interest" maxlength="100"></label>
-<label class="wide"><input type="checkbox" name="consent" value="yes" required> I agree that AdmitAtlas may store my details and contact me about this quote by phone or email.</label>
+<small class="wide"><a href="/privacy-policy/" target="_blank">Privacy Policy</a> · <a href="/terms/" target="_blank">Terms of Service</a> · <a href="/cancellation-refund/" target="_blank">Cancellation &amp; Refund</a></small><label class="wide"><input type="checkbox" name="consent" value="yes" required> I agree that AdmitAtlas may store my details and contact me about this quote by phone or email.</label>
 <output></output>
 <button>Send quote request →</button>
 </form>
