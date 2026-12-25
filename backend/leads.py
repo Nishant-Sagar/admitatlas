@@ -1,4 +1,5 @@
 import json
+import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -8,7 +9,8 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, ConfigDict
 
 router = APIRouter()
-database = Path(__file__).with_name("leads.sqlite3")
+# Set DATABASE_PATH to a file on a persistent volume in production.
+database = Path(os.getenv("DATABASE_PATH") or Path(__file__).with_name("leads.sqlite3"))
 
 
 class Lead(BaseModel):
