@@ -58,6 +58,7 @@ function syncDestination(form){
    abroadLevel=form.elements.level.value
    course.onchange()
   }
+  form.previousElementSibling.textContent=abroad?'Free 1-to-1 counselling':'Request counselling'
   field.replaceChildren(abroad?'Study destination (optional)':'Course',abroad?destination:course)
  }
  form.elements.track.onchange=updateField
@@ -98,6 +99,7 @@ function leadForm(assisted=false,j,k){
   form.elements.programme.onchange()
  }
  if(assisted){
+  form.previousElementSibling.textContent="Request application help"
   form.elements.track.parentElement.hidden=true
   form.elements.interest.parentElement.outerHTML=`<label>Destination<input name="interest" readonly value="${country}"></label>
   <label>Course or subject<input name="course" minlength="2" maxlength="120" required></label>
@@ -125,7 +127,7 @@ function leadForm(assisted=false,j,k){
    if(response.status===422){status.textContent='Check your name, email and phone number (7–15 digits, optional leading +).';return}
    if(!response.ok)throw Error()
    if(!form.isConnected)return
-   $('#detail').innerHTML=assisted?'<h2>✓ Application help requested</h2><p>We saved your request. No application has been submitted to a university.</p><button onclick="modal.close()">Back to guides</button>':'<h2>✓ Request saved</h2><p>Your counselling request is on file. No appointment has been scheduled yet.</p><button onclick="modal.close()">Back to exploring</button>'
+   $('#detail').innerHTML=assisted?'<h2>✓ Application help requested</h2><p>We saved your request. No application has been submitted to a university.</p><button onclick="modal.close()">Back to guides</button>':'<h2>✓ Request saved</h2><p>'+(payload.track==='Abroad'?'Your free 1-to-1 counselling request is saved.':'Your counselling request is saved.')+' Your appointment time is still to be confirmed.</p><button onclick="modal.close()">Back to exploring</button>'
    centre()
    celebrate()
   }catch{status.textContent='Could not save your request. Please try again.'}
@@ -165,7 +167,7 @@ resume.onclick=()=>openGuides()
 desk.querySelectorAll('[data-tab]').forEach(button=>{
  button.onclick=()=>openGuides(Number(button.dataset.tab))
 })
-$('#tasks').onclick=()=>$('#plan').click()
+
 $('#request').onclick=()=>leadForm()
 
 const papers=document.querySelectorAll('[data-paper]')

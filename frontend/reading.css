@@ -32,3 +32,4 @@ main{max-width:828px}
 main.full{max-width:none;margin:0;border-radius:0;box-shadow:none}
 .full article{max-width:960px;margin:auto;padding:22px}
 @media(max-width:540px){.windowbar{top:54px}.full article{padding:12px}}
+.planner.counselling{background:#ff925f;margin-top:10px}

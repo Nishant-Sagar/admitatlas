@@ -14,7 +14,7 @@ HOME = (
     "Admission counselling for engineering, medical and MBA programmes in India, plus study abroad guides for the US, UK, Canada, Australia, Ireland, New Zealand, Germany and Dubai.",
 )
 INDIA_INTRO = "Get admission counselling and explore management quota options for engineering, medical and MBA programmes."
-ABROAD_INTRO = "Compare eight destinations, estimate costs and prepare your applications."
+ABROAD_INTRO = "Compare eight destinations and get free 1-to-1 counselling on courses, costs and applications."
 INDIA_NAMES = {"Medical": "MBBS & BDS"}
 INDIA_TITLES = ["{} Admission Counselling in India", "{} Management Quota Admission in India", "{} Fees & Documents in India"]
 COUNTRY_TITLES = [

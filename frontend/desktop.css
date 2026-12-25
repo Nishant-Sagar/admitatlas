@@ -198,7 +198,7 @@ body.scenic::before{
 }
 @media(max-width:900px){#desk{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:740px){
- header{display:grid;grid-template-columns:repeat(3,36px) 1fr 1.2fr;gap:5px;padding:8px}
+ header{display:grid;grid-template-columns:repeat(3,36px) 1fr;gap:5px;padding:8px}
  header strong{grid-column:1/-1;justify-self:center;margin:0}
  header button{font-size:12px;padding:6px 2px;min-height:38px}
 }
@@ -250,3 +250,6 @@ header button[aria-label]:is(:hover,:focus-visible)::after{
  main .hero .primary{padding:10px}
 }
 @media(max-width:540px){section{flex-wrap:wrap}.blog-entry{font-size:12px}}
+#reader .session{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:0 0 24px;width:100%}
+.session button{background:#ff824b}
+.session span{flex:1 1 190px;font-size:14px;line-height:1.5}

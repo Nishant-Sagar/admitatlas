@@ -10,7 +10,7 @@ const indiaActions = [
   'Check whether the quoted fee covers every semester. Ask which costs are refundable if you take another offer.']
 ]
 const destinationActions = [
-  'Find a thesis adviser whose research matches your question, or list the advanced courses you want to take in the professional degree.',
+  'Compare required subjects and electives at three colleges. Ask when you must declare a major or select a specialisation.',
   'Check the exact course code for the placement option. Ask what happens to your degree length and fee if you cannot secure a placement.',
   'Ask whether co-op is included in admission or requires a separate application. Compare the same course with and without work terms.',
   'Find the campus address for your chosen intake. Check a weekday commute from a rental you could afford to the lab or placement site.',

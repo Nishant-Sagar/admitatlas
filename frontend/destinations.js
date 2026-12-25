@@ -17,7 +17,7 @@ function progressKey(){
 
 const resources = {
  Germany: [["DAAD international programme search", "https://www2.daad.de/deutschland/studienangebote/international-programmes/en/"], ["uni-assist application steps", "https://www.uni-assist.de/en/how-to-apply/"]],
- Dubai: [["KHDA university directory", "https://web.khda.gov.ae/en/Education-Directory/Higher-Education"], ["University of Birmingham Dubai application guide", "https://www.birmingham.ac.uk/dubai/study/apply"]],
+ Dubai: [["KHDA university directory", "https://web.khda.gov.ae/en/Education-Directory/Higher-Education"], ["Find your Dubai admissions office through KHDA", "https://web.khda.gov.ae/en/Education-Directory/Higher-Education"]],
  'United States': [
   ['Research US study options','https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/research-your-options.html'],
   ['US application guide','https://educationusa.state.gov/educationusa.state.gov/your-5-steps-us-study/complete-your-application.html']

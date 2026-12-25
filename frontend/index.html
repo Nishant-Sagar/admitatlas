@@ -24,7 +24,7 @@ footer{margin:18px 0;color:#57534c}dialog{width:min(480px,92%);padding:30px;bord
 @media(max-width:900px){.hero p{font-size:16px;margin:12px 0}.hero{height:auto;min-height:50vw;padding-block:24px;background-size:contain}#cards{gap:9px}}
 @media(max-width:740px){.hero{height:auto;padding:32px 6% 72%;background-image:linear-gradient(#fff3d0 0%,transparent 18%),var(--scene,url(/campus.webp));background-size:100% 73vw,145% auto}.hero p{max-width:100%;margin:18px 0}nav button{padding:12px 9px;font-size:14px}nav{gap:2px}strong{font-size:18px}header button{padding:9px;font-size:13px}main{margin-top:20px}section{padding:22px 5%}h2{font-size:21px}small{font-size:11px}h1{font-size:min(13vw,68px)}}
 </style><link rel="stylesheet" href="/desktop.css?v=21">
-<link rel="stylesheet" href="/support.css"><header><strong><a href="https://admitatlas.co.in/">🦊 AdmitAtlas</a></strong><button id="quickResources" aria-label="Resources" onclick="location.href='/resources/'">📚<span>Resources</span></button><button id="quickServices" aria-label="Services" onclick="location.href='/services/'">💼</button><button id="quickGames" aria-label="Games" onclick="location.href='/games/'">🎮</button><button id="plan">☑ My checklist</button><button id="contact" style="background:#ff824b">Get counselling</button></header>
+<link rel="stylesheet" href="/support.css"><header><strong><a href="https://admitatlas.co.in/">🦊 AdmitAtlas</a></strong><button id="quickResources" aria-label="Resources" onclick="location.href='/resources/'">📚<span>Resources</span></button><button id="quickServices" aria-label="Services" onclick="location.href='/services/'">💼</button><button id="quickGames" aria-label="Games" onclick="location.href='/games/'">🎮</button><button id="contact" style="background:#ff824b">Get counselling</button></header>
 <div id="desk" role="region" aria-label="admitatlas desktop">
  <button data-tab="0"><span>🇮🇳</span>Study in India</button>
  <button data-tab="1"><span>🌍</span>Study abroad</button>
@@ -58,7 +58,7 @@ footer{margin:18px 0;color:#57534c}dialog{width:min(480px,92%);padding:30px;bord
 <!--links-->
 <footer class="atlas-footer" aria-label="Information and support"><a href="/about/">About AdmitAtlas</a><a href="/contact/">Contact us</a><a href="/faq/">FAQs</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/cancellation-refund/">Cancellation &amp; Refund</a></footer></main>
 <button hidden id="restore">▣ Restore window</button><dialog><div id="bar">🦊 AdmitAtlas<button id="min" aria-label="Minimise">−</button><button id="max" aria-label="Toggle size">□</button><button id="close" aria-label="Close">×</button></div><div id="detail"></div></dialog>
-<script src="/guidance.js?v=4"></script><script src="/converter.js?v=3"></script><script src="/destinations.js?v=7"></script><script>
+<script src="/guidance.js?v=5"></script><script src="/converter.js?v=3"></script><script src="/destinations.js?v=8"></script><script>
 const $=s=>document.querySelector(s), modal=$('dialog'), tabs=document.querySelectorAll('nav button')
 let data,key,rows,done
 function render(i){
@@ -75,7 +75,7 @@ function render(i){
  tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j))
  $('.hero small').textContent='✦ STUDENT GUIDE / 0'+(i+1)
  $('h1').innerHTML=(i?'Study':'Study in')+' <br><em>'+key+'.</em>'
- $('.hero p').textContent=i?'Compare eight destinations, estimate costs and prepare your applications.':'Get admission counselling and explore management quota options for engineering, medical and MBA programmes.'
+ $('.hero p').textContent=i?'Compare eight destinations and get free 1-to-1 counselling on courses, costs and applications.':'Get admission counselling and explore management quota options for engineering, medical and MBA programmes.'
  $('#cards').innerHTML=rows.map(([icon,title],j)=>`<button onclick="guide(${j})"><span>${icon}</span> ${title}</button>`).join('')
  guide(0,false)
  progress()
@@ -146,6 +146,7 @@ function readTopic(j,k){
  $('#reader').innerHTML=`<small>${sub} · ${k+1}/${parts.length}</small>
  <h2>${heading}</h2>
  ${abroad?'<p><strong>'+rows[0][3].find(item=>item[0]===country)[3]+'</strong></p>':''}<p>${copy.split('\n\n').join('</p><p>')}</p>
+ ${abroad?`<div class="session"><button onclick="leadForm()">Free 1-to-1 counselling →</button><span>Discuss your shortlist, eligibility and budget for ${country} with a counsellor.</span></div>`:''}
  ${picking?resourceLink(['Read the full '+country+' guide','/guides/abroad/'+slug(country)+'/']):''}
  ${refs.map(resourceLink).join('')}
  ${abroad&&j===1&&k===2?'<div id="budget"></div><div id="converter"></div>':nextAction(abroad,j,k,abroad&&!picking?data.actions[country][sectionIndex]:null)}
@@ -165,7 +166,7 @@ function readTopic(j,k){
  syncUrl(j,k)
  if($('#converter')){budget($('#budget'),currencies[country]);mountConverter($('#converter'),country)}
 }
-$('#plan').onclick=()=>{
+$('#tasks').onclick=()=>{
  $('#detail').innerHTML='<h2>'+(key==='Abroad'?country:key)+' checklist</h2>'+rows.map((r,j)=>`<label><input type="checkbox" data-index="${j}" ${done[j]?'checked':''}> ${r[2]}</label>`).join('')+'<p>Saved on this device.</p>'
  show()
 }
@@ -189,5 +190,10 @@ window.addEventListener('DOMContentLoaded',()=>fetch('/api/guides').then(r=>r.js
    document.body.append(restoreGuide)
   }
  }
- else openRoute(true)}).catch(()=>$('#cards').textContent='Unable to load guides. Please refresh.'))
-</script><script src="/desktop.js?v=12"></script></html>
+ else openRoute(true)
+ if(key==='Abroad'&&new URLSearchParams(location.search).get('counselling')==='1'){
+  history.replaceState(null,'',location.pathname)
+  leadForm()
+ }
+}).catch(()=>$('#cards').textContent='Unable to load guides. Please refresh.'))
+</script><script src="/desktop.js?v=13"></script></html>

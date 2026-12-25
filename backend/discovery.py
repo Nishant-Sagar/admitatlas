@@ -56,6 +56,7 @@ def reading_page(path, title, intro, sections, planner, sources, profile=None):
     if profile:
         jumps = "".join(f'<li>{link("#"+slug(heading), heading)}</li>' for heading, _ in sections)
         content = f'<nav aria-label="In this guide"><strong>In this guide</strong><ol>{jumps}</ol></nav>' + content
+    session = f'<a class="planner counselling" href="{planner}?counselling=1">Free 1-to-1 counselling →</a>' if profile else ''
     references = "".join(f'<li>{link(url, name)}</li>' for name, url in sources)
     return f"""<!doctype html><html lang="en-IN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -68,7 +69,7 @@ def reading_page(path, title, intro, sections, planner, sources, profile=None):
 <button id="max" title="Maximise" aria-label="Maximise" aria-pressed="false">□</button>
 <a id="close" href="/#desktop" title="Close to desktop" aria-label="Close">×</a>
 </div><article><h1>{escape(title)}</h1><p>{escape(intro)}</p>
-<a class="planner" href="{planner}">Open interactive guide →</a>
+<a class="planner" href="{planner}">Open interactive guide →</a> {session}
 {content}<h2>Official sources</h2><ul>{references}</ul>
 <p>Check the current admission cycle, eligibility and fees with the issuing authority before applying. AdmitAtlas provides guidance and cannot guarantee admission.</p>
 </article>{footer}</main></html>"""
