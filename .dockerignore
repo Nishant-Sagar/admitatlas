@@ -1,0 +1,5 @@
+.git
+docs
+**/__pycache__
+**/*.sqlite3*
+backend/.admin-password
