@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admissions Services · SOP, Resume &amp; LOR Support | AdmitAtlas</title>
+<link rel="stylesheet" href="/games/games.css">
+<link rel="icon" href="/icon.png">
+<style>
+.bar{background:#b7b2ff}
+#catalog,form{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+article,dialog{padding:20px;border:2px solid;border-radius:9px;background:#fff;box-shadow:3px 4px #25231f;color:#25231f}
+article{display:flex;flex-direction:column;align-items:start}
+article p{color:#504d49}
+h2{margin:0}
+article button{margin-top:auto;background:#ffe09c}
+#catalog{margin-top:24px}
+dialog{width:min(540px,94%);max-height:90dvh;background:#fffdf5}
+dialog::backdrop{background:#25231f88}
+.row button{padding:4px 10px;font-size:20px}
+input:not([type=checkbox]),select{display:block;width:100%;padding:10px;font:16px Arial;border:1px solid;border-radius:5px;margin-top:6px;background:white;color:inherit}
+label{font:bold 14px Arial}
+.wide,output,form button{grid-column:1/-1}
+.wide{font:15px/1.4 Arial}
+form button{background:#ff8755}
+output:empty{display:none}
+#view a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:610px){#catalog,form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><a href="/">🦊 AdmitAtlas</a><a href="/resources/#templates">Free templates</a></header>
+<main>
+<div class="bar">💼 Services<a href="/" aria-label="Close services">×</a></div>
+<div id="view">
+<h1>Admissions services</h1>
+<p>Choose a service and tell us what you need. We’ll contact you with a price and timeline before you decide. Requesting a quote is free.</p>
+<a href="/resources/#templates">Start with a free Word template →</a>
+<section id="catalog">Loading services…</section>
+</div>
+</main>
+<dialog aria-labelledby="title">
+<div class="row"><h2 id="title">Request a quote</h2><button aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
+<p id="selection"></p>
+<form method="post">
+<label>Full name<input name="name" minlength="2" maxlength="80" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+<label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="+91 98765 43210" required></label>
+<label>Study location<select name="track" required><option value="">Select location</option><option>India</option><option>Abroad</option></select></label>
+<label>Study level<select name="level"><option>Undecided</option><option>Undergraduate</option><option>Postgraduate</option><option>Doctorate</option></select></label>
+<label>Course or deadline (optional)<input name="interest" maxlength="100"></label>
+<label class="wide"><input type="checkbox" name="consent" value="yes" required> I agree that AdmitAtlas may store my details and contact me about this quote by phone or email.</label>
+<output></output>
+<button>Send quote request →</button>
+</form>
+</dialog>
+<script>
+const catalog=document.querySelector('#catalog'), dialog=document.querySelector('dialog')
+const form=document.querySelector('form'), message=document.querySelector('output')
+const selection=document.querySelector('#selection'), submit=form.querySelector('button')
+fetch('/services/catalog.json').then(r=>r.json()).then(services=>{
+  catalog.replaceChildren()
+  for(const [name,[icon,description]] of Object.entries(services)){
+    const card=document.createElement('article')
+    card.innerHTML='<h2></h2><p></p><button>Request a quote →</button>'
+    card.querySelector('h2').textContent=icon+' '+name
+    card.querySelector('p').textContent=description
+    const button=card.querySelector('button')
+    button.setAttribute('aria-label','Request a quote for '+name)
+    button.onclick=()=>{
+      if(submit.disabled)return
+      selection.textContent=name
+      message.textContent=''
+      form.style.display=''
+      dialog.showModal()
+    }
+    catalog.append(card)
+  }
+}).catch(()=>catalog.textContent='Could not load services. Please refresh.')
+form.onsubmit=async event=>{
+  event.preventDefault()
+  const data=Object.fromEntries(new FormData(form))
+  data.service=selection.textContent
+  data.phone=data.phone.replace(/[\s()-]/g,'')
+  if(!/^\+?\d{7,15}$/.test(data.phone)){
+    message.textContent='Enter a phone number with 7 to 15 digits.'
+    return
+  }
+  submit.disabled=true
+  message.textContent='Sending…'
+  try{
+    const response=await fetch('/api/service-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+    if(response.status===422){
+      message.textContent='Check your name, email and phone number and try again.'
+      return
+    }
+    if(!response.ok)throw Error()
+    selection.textContent='Request received for '+data.service+'. We’ll contact you with a quote.'
+    form.reset()
+    form.style.display='none'
+    dialog.querySelector('button').focus()
+  }catch{message.textContent='Could not save your request. Please try again.'}
+  finally{submit.disabled=false}
+}
+</script>
+</html>

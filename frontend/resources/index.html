@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOP, LOR &amp; Resume Templates and Official Resources | AdmitAtlas</title>
+<meta name="description" content="Download free SOP, LOR and resume templates and browse official admissions resources for India and abroad.">
+<link rel="canonical" href="https://admitatlas.co.in/resources/">
+<link rel="icon" href="/icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AdmitAtlas">
+<meta property="og:title" content="SOP, LOR &amp; Resume Templates and Official Resources | AdmitAtlas"><meta property="og:description" content="Download free SOP, LOR and resume templates and browse official admissions resources for India and abroad.">
+<meta property="og:url" content="https://admitatlas.co.in/resources/"><meta property="og:image" content="https://admitatlas.co.in/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../games/games.css">
+<style>
+main{width:min(94%,990px)}.bar{background:#9ce4de}
+#all,.download{padding:10px;border:2px solid;border-radius:6px;box-shadow:2px 3px;background:#ffce66;font-size:14px}
+input{padding:14px;width:100%;font-size:16px;border:2px solid;border-radius:6px;background:white}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 24px}
+nav button{padding:8px 12px;font-size:14px}
+[aria-pressed=true]{background:#9ce4de}
+article{display:flex;align-items:center;gap:14px;padding:18px 0;border-top:1px solid #d7d1c1}
+article div{flex:1;min-width:0;overflow-wrap:anywhere}article p a{font:inherit;text-decoration:underline}
+article h2{font-size:18px;margin:0}
+article p{margin:5px 0 0;font-size:14px;color:#544f45}
+b{font:bold 13px monospace;border:1px solid;padding:11px 6px;border-radius:5px;background:#ffd9c5;text-align:center;width:55px}
+.Web{background:#cce4ff}.xlsx{background:#cceec8}
+.download{background:white;font-size:13px}
+a:hover{background:#ffdf95}
+@media(max-width:580px){article{display:grid;grid-template-columns:55px 1fr;gap:8px 12px}.download{grid-column:2;justify-self:start}#all{margin:8px 0}}
+</style>
+<header><a href="/">🦊 AdmitAtlas</a><a href="/">← Study guides</a></header>
+<main><div class="bar">📂 Resources<a href="/" aria-label="Close resources">×</a></div>
+<div id="view"><h1>Templates &amp; resources</h1>
+<p>Download free, editable Word templates or browse official admissions links. Check the year before using a form. <a href="/services/">Explore paid services →</a></p>
+<input type="search" aria-label="Search resources" placeholder="Search SOP, resume, JEE, visa…">
+<nav aria-label="Filter resources"></nav><p id="count" role="status"></p><div id="files"></div></div></main>
+<script>
+const search=document.querySelector('input'),nav=document.querySelector('nav')
+let filter=location.hash==='#templates'?'Templates':'All'
+fetch('catalog.json?v=templates').then(r=>r.json()).then(items=>{
+ function display(){
+  const list=items.filter(x=>(filter==='All'||x.group===filter)&&
+   [x.title,x.issuer,x.group,x.kind].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
+  for(const button of nav.children)button.setAttribute('aria-pressed',button.textContent===filter)
+  document.querySelector('#count').textContent=list.length?list.length+' of '+items.length+' resources':'No matches. Try another search or choose All.'
+  document.querySelector('#files').innerHTML=list.map(x=>
+   x.group==='Templates'?
+   `<article><b class="xlsx">DOCX</b><div><h2>${x.title}</h2><p>AdmitAtlas · Free editable template</p></div><a class="download" download href="${x.url}" aria-label="Download ${x.title}">Download ↓</a></article>`:
+   `<article><b class="${x.kind}">${x.kind}</b><div><h2>${x.title}</h2><p>${x.issuer} · ${x.source?'<a target="_blank" rel="noopener noreferrer" href="'+x.source+'">Publisher page ↗</a>':new URL(x.url).hostname}</p></div><a class="download" target="_blank" rel="noopener noreferrer" href="${x.url}" aria-label="Open ${x.title}">Open ↗</a></article>`
+  ).join('')
+ }
+ for(const name of ['All','Templates','Engineering','Medical','MBA','Study abroad']){
+  const button=document.createElement('button')
+  button.textContent=name
+  button.onclick=()=>{filter=name;display()}
+  nav.append(button)
+ }
+ search.oninput=display
+ display()
+}).catch(()=>document.querySelector('#count').textContent='Could not load resources. Please refresh.')
+</script></html>

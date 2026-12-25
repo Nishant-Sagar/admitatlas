@@ -1,0 +1,504 @@
+{
+  "profiles": {
+    "United States": {
+      "url": "https://educationusa.state.gov/",
+      "intro": "At the University of Illinois Urbana-Champaign, two computer science master’s degrees each require 32 credit hours. One ends with a thesis. The other uses those hours for coursework. Your choice affects what you prepare for admission and how you compare funding.",
+      "sections": [
+        {
+          "title": "MS or MCS at Illinois?",
+          "paragraphs": [
+            "The research MS combines 28 coursework hours with four thesis hours. The professional MCS uses all 32 for coursework. If you want to investigate a research question, read two faculty papers and identify a method you could extend. If your goal is engineering practice, build a proposed MCS timetable instead.",
+            "For example, a student interested in distributed systems could compare a thesis on failure recovery with a sequence of databases, networking and systems courses. Verify that each course runs at the campus and in the delivery mode you intend to use."
+          ],
+          "sources": [
+            [
+              "Illinois · Research MS requirements",
+              "https://siebelschool.illinois.edu/academics/graduate/ms-program"
+            ],
+            [
+              "Illinois · Professional MCS requirements",
+              "https://siebelschool.illinois.edu/academics/graduate/professional-mcs/degree-reqs"
+            ]
+          ]
+        },
+        {
+          "title": "What matters more than a GRE booking?",
+          "paragraphs": [
+            "The Illinois computing school lists the GRE as optional across its graduate programmes. Check the separate English proficiency rules before booking a test. Then open the checklist column for your exact degree, since supporting materials can differ between the MS and MCS.",
+            "If your transcript says “Mathematics III”, identify which units covered probability or linear algebra. Keep a one-page mapping of course code, relevant topics and grade so you can answer a prerequisite query with evidence."
+          ],
+          "sources": [
+            [
+              "Illinois · Graduate application checklist",
+              "https://siebelschool.illinois.edu/admissions/graduate/application-checklist"
+            ]
+          ]
+        },
+        {
+          "title": "Compare funding over the entire degree",
+          "paragraphs": [
+            "Suppose one offer costs USD 24,000 in tuition per semester for three terms and another costs USD 20,000 for four. The first totals USD 72,000, the second USD 80,000. These are hypothetical quotes. Add mandatory fees, health insurance and the months of housing for each schedule.",
+            "A USD 6,000 first-year award reduces the second total to USD 74,000 only once. Count a future assistantship only after you have written terms covering the stipend, tuition waiver, fees and duration."
+          ],
+          "sources": []
+        },
+        {
+          "title": "How do I submit the right application?",
+          "paragraphs": [
+            "Start with the Illinois graduate checklist. Record the exact degree, location and delivery mode from the programme page before opening the application. A campus MCS and an online MCS can feature similar course titles but lead to different study arrangements.",
+            "Track the application, payment and referee receipts separately. If the application is submitted and a required letter still says pending, send the referee the portal invitation and deadline rather than submitting another application."
+          ],
+          "sources": [
+            [
+              "Illinois · Graduate application checklist",
+              "https://siebelschool.illinois.edu/admissions/graduate/application-checklist"
+            ]
+          ]
+        },
+        {
+          "title": "What should go in the transcript and statement?",
+          "paragraphs": [
+            "Illinois asks for all coursework pages and the grading scale. If the scale is on the back of an Indian marksheet, scan that side too. Check the combined PDF for missing semesters and rotated pages.",
+            "For a research statement, replace “I am passionate about AI” with a specific problem, the baseline you tested, where it failed and the next experiment you would run. For a professional programme, explain what you shipped, your own contribution and the technical gap you want to address."
+          ],
+          "sources": [
+            [
+              "Illinois · Graduate application checklist",
+              "https://siebelschool.illinois.edu/admissions/graduate/application-checklist"
+            ]
+          ]
+        },
+        {
+          "title": "What does the funding letter actually cover?",
+          "paragraphs": [
+            "Read the admission and funding letters together. Highlight whether the award is guaranteed for every semester, what academic standing you must maintain and whether summer is included. Ask the department to quantify any tuition balance left after a waiver.",
+            "If one school needs a deposit before another makes its funding decision, request an extension with a specific date. Keep the existing deadline on your calendar until the extension is confirmed."
+          ],
+          "sources": []
+        }
+      ]
+    },
+    "United Kingdom": {
+      "url": "https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications",
+      "intro": "For undergraduate entry in 2027, the main UCAS equal-consideration deadline is 13 January 2027. Some courses had an earlier October deadline. Start with the exact course code, then work backwards to your school’s reference deadline.",
+      "sections": [
+        {
+          "title": "Which version of the course should I choose?",
+          "paragraphs": [
+            "A three-year BSc, a four-year BSc with a placement and a four-year integrated master’s can share a first year. Look at what fills the extra year. A placement involves time with an employer, while an integrated master’s adds advanced academic study.",
+            "For a placement degree, ask whether students find their own employers, what support is available and which degree you finish if you do not secure a placement. Save the UCAS code for the specific version you want."
+          ],
+          "sources": []
+        },
+        {
+          "title": "How do I read a Class XII requirement?",
+          "paragraphs": [
+            "Use the university’s India page for your board and the course page for subject prerequisites. As an illustration, a course requiring 85% overall and 90% in Mathematics would still be a mismatch for an applicant with 91% overall and 84% in Mathematics.",
+            "If the university names CBSE and CISCE but omits your state board, send the board name, grading scale and subject list to admissions. Ask how the average is calculated and whether your English mark is accepted separately."
+          ],
+          "sources": []
+        },
+        {
+          "title": "What does a placement year cost?",
+          "paragraphs": [
+            "Try a hypothetical offer of GBP 24,000 per taught year plus GBP 3,000 for the placement year. Three taught years cost GBP 72,000. Adding the placement brings tuition to GBP 75,000 before any annual increases.",
+            "For accommodation at GBP 190 per week, a 44-week contract costs GBP 8,360. A 51-week contract costs GBP 9,690. Check who pays for summer accommodation and whether you may need to relocate for the placement."
+          ],
+          "sources": []
+        },
+        {
+          "title": "Which UCAS deadline applies?",
+          "paragraphs": [
+            "For 2027 entry, Oxford, Cambridge and most medicine, dentistry and veterinary courses had a 15 October 2026 deadline. For most other undergraduate courses the equal-consideration deadline is 13 January 2027 at 18:00 UK time, or 23:30 in India.",
+            "Your reference must be included. If applying through school, ask when staff need your draft for review. If the published deadline has passed, check vacancies with the university before spending a choice. For a taught postgraduate degree, follow the department’s application instructions instead."
+          ],
+          "sources": [
+            [
+              "UCAS · January 2027 deadline",
+              "https://www.ucas.com/events/2027-entry-deadline-for-all-undergraduate-courses-except-those-with-a-15-october-deadline-475546"
+            ]
+          ]
+        },
+        {
+          "title": "How should I divide the UCAS statement?",
+          "paragraphs": [
+            "UCAS uses three responses with a shared limit of 4,000 characters including spaces and a minimum of 350 per response. One workable split is 1,200 for your motivation, 1,500 for academic preparation and 1,300 for experience outside education.",
+            "For economics, you might open with a question about food prices, explain how you used statistics in a school project and describe what you learned tracking household spending. Give each example one job so the three answers do not repeat the same story."
+          ],
+          "sources": [
+            [
+              "UCAS · Personal statement questions and limits",
+              "https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement"
+            ]
+          ]
+        },
+        {
+          "title": "How do I compare conditional offers?",
+          "paragraphs": [
+            "Translate each condition into a result you can check on marksheet day. Record the exact subject threshold, overall percentage, English requirement and date by which evidence must reach the university.",
+            "An insurance choice with a lower overall mark but the same demanding maths threshold may provide little protection if maths is your least certain result. Test both offers against a realistic lower-score scenario before replying."
+          ],
+          "sources": []
+        }
+      ]
+    },
+    "Canada": {
+      "url": "https://www.educanada.ca/",
+      "intro": "At Waterloo, computer science students can follow a regular or co-op schedule. The choice changes when you study, when you work and how long you may need housing. Build a calendar before assuming co-op earnings will cover your fees.",
+      "sections": [
+        {
+          "title": "How does Waterloo co-op change the degree?",
+          "paragraphs": [
+            "Waterloo’s computer science department describes up to two years of work experience through co-op. Its standard CS co-op route requires at least five work terms, with a separate rule for the CS/BBA double degree. The regular route gives you more control over how you use breaks.",
+            "Open the sequence table and mark the first work term. For each change of city, include travel, a possible rental overlap and the time needed to find housing. Compare this with the regular route plus internships you arrange yourself."
+          ],
+          "sources": [
+            [
+              "Waterloo · Work terms and study sequences",
+              "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/co-op-and-regular"
+            ]
+          ]
+        },
+        {
+          "title": "Can I apply without school computer science?",
+          "paragraphs": [
+            "Waterloo says prior coding experience is not required for computer science. Start with the mathematics and language requirements for your school system. A coding portfolio cannot resolve a missing required subject.",
+            "If your transcript lists Applied Mathematics, send the syllabus and exam board to admissions and ask whether it meets the stated mathematics prerequisite. Keep the written answer with your application notes."
+          ],
+          "sources": [
+            [
+              "Waterloo · Computer science admissions and forms",
+              "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/applying-admissions"
+            ]
+          ]
+        },
+        {
+          "title": "What if my first placement starts late?",
+          "paragraphs": [
+            "Build a cash plan through the end of your first expected work term. For illustration, eight months at CAD 1,500 a month means CAD 12,000 in living costs. If the next four months pass without pay, you need another CAD 6,000 before tuition and co-op fees.",
+            "Use Waterloo’s current fee schedule for the actual charges. Keep wages out of your base budget until you know the employer, paid hours and start date. Subtract relocation and commuting costs when comparing two jobs."
+          ],
+          "sources": [
+            [
+              "Waterloo · Work terms and study sequences",
+              "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/co-op-and-regular"
+            ]
+          ]
+        },
+        {
+          "title": "What happens after OUAC?",
+          "paragraphs": [
+            "Apply to Waterloo through the Ontario Universities’ Application Centre. Keep the OUAC reference and watch for the university’s acknowledgement. Use Waterloo’s own instructions to complete the Admission Information Form and any other supplementary tasks for your programme.",
+            "Record the OUAC submission deadline and Waterloo’s document deadline separately. Save proof of each submission and check the university portal for outstanding items after uploading grades."
+          ],
+          "sources": [
+            [
+              "Waterloo · Computer science admissions and forms",
+              "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/applying-admissions"
+            ]
+          ]
+        },
+        {
+          "title": "How can I make activities useful on the AIF?",
+          "paragraphs": [
+            "Prepare a short evidence sheet for each activity with dates, weekly hours, responsibility and an outcome you can explain. For example, instead of listing “coding club lead”, describe how you paired new members with mentors and changed the sessions after attendance fell.",
+            "Use the current form questions to decide which examples belong. If asked about a repeated course, explain the dates and circumstances accurately and make sure the account agrees with your school record."
+          ],
+          "sources": [
+            [
+              "Waterloo · Computer science admissions and forms",
+              "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/applying-admissions"
+            ]
+          ]
+        },
+        {
+          "title": "Does the offer include co-op?",
+          "paragraphs": [
+            "Read the exact programme name and stream on the offer. If you applied for co-op and received regular admission, make your financial decision on the regular route. Ask about transfer criteria and capacity before treating a future switch as likely.",
+            "Check the final mathematics and overall grade conditions against your expected Class XII marks. Put the offer response, deposit and residence deadlines in separate calendar entries."
+          ],
+          "sources": [
+            [
+              "Waterloo · Work terms and study sequences",
+              "https://cs.uwaterloo.ca/computer-science/future-undergraduate-students/co-op-and-regular"
+            ]
+          ]
+        }
+      ]
+    },
+    "Australia": {
+      "url": "https://www.studyaustralia.gov.au/",
+      "intro": "The University of Melbourne lists one-year, 18-month and two-year versions of its Master of Information Technology. The entry point depends on your previous study and experience. The difference can mean an additional year of tuition and rent.",
+      "sections": [
+        {
+          "title": "Which Melbourne IT route should I budget for?",
+          "paragraphs": [
+            "Melbourne offers 100, 150 and 200-point routes lasting one, one and a half and two years respectively. Start with the longest option you may need. Then identify what evidence would qualify you for a shorter route.",
+            "For a BCom graduate with one programming subject, begin with the 200-point requirements. A computing graduate with industry experience should also examine the shorter routes and document both the degree content and the work performed."
+          ],
+          "sources": [
+            [
+              "Melbourne · IT entry routes and supporting evidence",
+              "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/entry-requirements/"
+            ]
+          ]
+        },
+        {
+          "title": "Will my programming subject count?",
+          "paragraphs": [
+            "For the 200-point option Melbourne requests detailed programming syllabuses. A transcript entry called “Computing Fundamentals” may hide the difference between writing code and learning office software.",
+            "Collect the official outline from your year of study. Highlight the language taught, assessed coding tasks, contact hours and topics such as loops and functions. Ask admissions to assess that evidence before relying on an online certificate to fill a gap."
+          ],
+          "sources": [
+            [
+              "Melbourne · IT entry routes and supporting evidence",
+              "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/entry-requirements/"
+            ]
+          ]
+        },
+        {
+          "title": "How much does an extra semester change the price?",
+          "paragraphs": [
+            "Suppose your annual tuition quote is AUD 52,000 per 100 points. At a constant rate, 150 points would cost AUD 78,000 and 200 would cost AUD 104,000. These sample numbers illustrate the calculation, not Melbourne’s published fees.",
+            "Six extra months at AUD 2,200 per month add AUD 13,200. The combined difference is AUD 39,200 before insurance and fee increases. Recalculate using your offer and the actual subjects in each year."
+          ],
+          "sources": []
+        },
+        {
+          "title": "How do I avoid applying for the wrong intake?",
+          "paragraphs": [
+            "Open Melbourne’s How to apply page and select international applicant instructions. Choose the course and start period, then check the date by which the university needs all supporting material. Request your syllabus well before that date.",
+            "If your final semester results arrive later, ask whether the latest transcript can be assessed first. Give the exact result release date and ask how to submit the final certificate against the same application."
+          ],
+          "sources": [
+            [
+              "Melbourne · Application instructions",
+              "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/how-to-apply/"
+            ]
+          ]
+        },
+        {
+          "title": "How do I prove relevant employment?",
+          "paragraphs": [
+            "Melbourne asks applicants relying on work experience to substantiate the role, duties, duration and working pattern. Request an employer letter on letterhead giving exact dates and whether you worked full-time or part-time.",
+            "“Software engineer” alone says little about your work. Ask your employer to describe a project you contributed to, the systems you worked on and your responsibilities. Make sure the dates agree with your CV."
+          ],
+          "sources": [
+            [
+              "Melbourne · IT entry routes and supporting evidence",
+              "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/entry-requirements/"
+            ]
+          ]
+        },
+        {
+          "title": "What if the offer is longer than expected?",
+          "paragraphs": [
+            "Compare the points awarded with your requested entry route. If the offer says 200 points and you budgeted for 150, ask whether the faculty assessed your syllabus and employment letter. Include the application number and upload dates.",
+            "Before paying, obtain a proposed study plan that shows which subjects remain, when they run and when you could finish. Use the confirmed duration to recalculate accommodation and insurance."
+          ],
+          "sources": [
+            [
+              "Melbourne · Application instructions",
+              "https://study.unimelb.edu.au/find/courses/graduate/master-of-information-technology/how-to-apply/"
+            ]
+          ]
+        }
+      ]
+    },
+    "Ireland": {
+      "url": "https://www.educationinireland.com/",
+      "intro": "A strong Python portfolio alone may leave you unprepared for Trinity College Dublin’s MSc in Computer Science. The school’s programming assessment uses C, C++ or Java. Here’s how to judge your fit and prepare for a Dublin application.",
+      "sections": [
+        {
+          "title": "Which computer science strand fits my project?",
+          "paragraphs": [
+            "Start with a problem you want to solve. Predicting delays from historical bus data points towards data science. Designing a system that keeps processing live bus locations during a server failure points towards a systems-focused course.",
+            "For each strand, find a module that teaches the missing skill and a potential project that would demonstrate it. Ask what datasets, computing resources and supervision are available before committing to a dissertation idea."
+          ],
+          "sources": [
+            [
+              "Trinity · MSc entry criteria, programming test and application links",
+              "https://www.tcd.ie/scss/courses/postgraduate/computer-science/application-requirements/"
+            ]
+          ]
+        },
+        {
+          "title": "What does Trinity expect from an Indian applicant?",
+          "paragraphs": [
+            "Trinity’s computing school specifies an upper second-class honours degree, often written as II.1, or higher in computing or a closely related subject. Ask for an assessment of your institution and grading scale rather than converting the Irish classification to a single Indian percentage.",
+            "Prepare for an online programming test in C, C++ or Java. As a practice exercise, group transactions by customer, return the largest total and handle empty input and ties. This is a suggested exercise, not a past Trinity question."
+          ],
+          "sources": [
+            [
+              "Trinity · MSc entry criteria, programming test and application links",
+              "https://www.tcd.ie/scss/courses/postgraduate/computer-science/application-requirements/"
+            ]
+          ]
+        },
+        {
+          "title": "What does a full year in Dublin cost?",
+          "paragraphs": [
+            "Check how long your project keeps you in Dublin after teaching ends. At an illustrative EUR 1,100 a month, a nine-month tenancy costs EUR 9,900. A full year at the same rate costs EUR 13,200. The extra EUR 3,300 can change which offer is affordable.",
+            "Add bills, local transport, food and tuition from your own quote. Keep the refundable housing deposit in a separate cash-needed column so you have it available without counting it twice as rent."
+          ],
+          "sources": []
+        },
+        {
+          "title": "Where do I apply for the Data Science strand?",
+          "paragraphs": [
+            "Use the Data Science application link on the Trinity computing school’s requirements page. Confirm the strand displayed inside the application before paying any fee. Keep the application reference and the email address used for registration.",
+            "Treat the programming invitation as a separate milestone. Check spam folders, record the time zone on the invitation and verify which language and environment you can use before starting."
+          ],
+          "sources": [
+            [
+              "Trinity · MSc entry criteria, programming test and application links",
+              "https://www.tcd.ie/scss/courses/postgraduate/computer-science/application-requirements/"
+            ]
+          ]
+        },
+        {
+          "title": "What will help someone assess my degree?",
+          "paragraphs": [
+            "Gather the degree certificate, transcripts, grading legend and English evidence requested for your route. If the degree is in electronics or another adjacent discipline, map each relevant course to the programming or mathematics it covered.",
+            "For a project listed as “Final Year Project”, add a concise summary of the data, algorithm, evaluation method and your own contribution. A reader should be able to tell what you implemented even if the repository is private."
+          ],
+          "sources": [
+            [
+              "Trinity · MSc entry criteria, programming test and application links",
+              "https://www.tcd.ie/scss/courses/postgraduate/computer-science/application-requirements/"
+            ]
+          ]
+        },
+        {
+          "title": "What should I settle before accepting?",
+          "paragraphs": [
+            "Confirm the strand, any outstanding result or language condition, deposit due date and whether the deposit reduces the tuition balance. If two offers arrive weeks apart, compare the cost of declining after paying each deposit.",
+            "Ask when you must be on campus for project work and when the final assessment takes place. Compare those dates with the end of your housing contract before booking a return flight."
+          ],
+          "sources": []
+        }
+      ]
+    },
+    "New Zealand": {
+      "url": "https://www.universitiesnz.ac.nz/international-students",
+      "intro": "A BCom graduate and a BTech computer science graduate applying for the same Auckland IT master’s could be looking at different start dates and an extra 60 points of tuition. Here’s how to identify the right route and build a first-year budget for 2027.",
+      "sections": [
+        {
+          "title": "Which qualification fits your previous degree?",
+          "paragraphs": [
+            "A postgraduate diploma and a master’s can both involve 120 credits. The distinction is the level of the work. NZQA sets a minimum of 72 credits at level 8 or higher for a postgraduate diploma. A master’s must include at least 40 credits at level 9. If you hope to do a PhD, find out how much supervised research the programme includes before choosing by duration alone.",
+            "At the University of Auckland, the Master of Information Technology includes a ten-week internship. An IT-related bachelor’s can lead to the 180-point route. A graduate changing fields from commerce can consider the 240-point route. The 120-point route requires relevant postgraduate study after the bachelor’s. These are entry routes into one degree, not three options everyone can freely choose."
+          ],
+          "sources": [
+            [
+              "Auckland · IT routes, grades, tuition and 2027 dates",
+              "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-information-technology-minfotech.html"
+            ],
+            [
+              "NZQA · Postgraduate diploma",
+              "https://www2.nzqa.govt.nz/qualifications-and-standards/about-qualifications-and-credentials/postgraduate-diploma/"
+            ],
+            [
+              "NZQA · Master’s degree",
+              "https://www2.nzqa.govt.nz/qualifications-and-standards/about-qualifications-and-credentials/masters-degree/"
+            ]
+          ]
+        },
+        {
+          "title": "Does my Indian degree meet Auckland’s requirements?",
+          "paragraphs": [
+            "For an overseas qualification, Auckland lists a Grade Point Equivalent (GPE) of 4.5 for this programme. A 4.5 on Auckland’s scale is different from a 4.5 CGPA out of 10. Use the GPE calculator linked on the programme page with the institution and grading scale printed on your transcript.",
+            "For example, a BCA graduate with database, programming and networks modules could send the course outlines and ask, “Does my degree meet the IT background requirement for 180 points?” For IELTS Academic, this programme lists 6.5 overall with every band at least 6.0. A 7.0 overall with 5.5 in writing falls short of that route."
+          ],
+          "sources": [
+            [
+              "Auckland · IT routes, grades, tuition and 2027 dates",
+              "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-information-technology-minfotech.html"
+            ]
+          ]
+        },
+        {
+          "title": "How much should I plan for in the first year?",
+          "paragraphs": [
+            "Auckland’s 2027 estimate for 120 points of international tuition is NZD 57,974. The student services fee adds NZD 9.65 per point, or NZD 1,158. That puts university charges at NZD 59,132 for the year. This covers only the first 120 points of a longer degree.",
+            "Immigration New Zealand specifies NZD 20,000 in living funds per year for tertiary study lasting at least a year. Adding that amount brings the planning subtotal to NZD 79,132, before insurance, books and travel. You also need a way to pay for travel out of New Zealand. The living-funds figure is a visa requirement, not a forecast of Auckland rent.",
+            "Stress-test the figure with a real lease. At an illustrative NZD 350 a week for 52 weeks, rent alone is NZD 18,200. That leaves just NZD 150 a month from the living allowance for food, utilities and transport. Replace the allowance with your actual living budget if it is higher."
+          ],
+          "sources": [
+            [
+              "Auckland · IT routes, grades, tuition and 2027 dates",
+              "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-information-technology-minfotech.html"
+            ],
+            [
+              "Immigration New Zealand · Living funds and bank evidence",
+              "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/student-fund-requirements/"
+            ]
+          ]
+        },
+        {
+          "title": "Can I still start in 2027?",
+          "paragraphs": [
+            "For Auckland’s IT master’s, the published Semester One deadline was 8 December 2026 for a 1 March 2027 start. Semester Two applications close on 4 July 2027 for a 19 July start. Late applications depend on availability. The November intake is restricted to the 240-point route.",
+            "The July dates leave only 15 days between closing and teaching. Apply early enough to resolve academic conditions and arrange your visa. Use Auckland’s postgraduate application portal, choose the programme and intake, then check the outstanding tasks after submission. Save the student ID from the acknowledgement email."
+          ],
+          "sources": [
+            [
+              "Auckland · IT routes, grades, tuition and 2027 dates",
+              "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-information-technology-minfotech.html"
+            ],
+            [
+              "Auckland · Apply for postgraduate study",
+              "https://www.auckland.ac.nz/en/study/applications-and-admissions/how-to-apply/postgraduate-admission/postgraduate-applications.html"
+            ]
+          ]
+        },
+        {
+          "title": "What evidence should I collect in India?",
+          "paragraphs": [
+            "Keep academic and funding evidence separate. For admission, start with semester marksheets, the grading key and degree certificate or provisional result. Match each file to Auckland’s requested items. If the course title says only “IT Lab”, include a syllabus showing the programming work when requesting a prerequisite assessment.",
+            "For visa funding, Immigration New Zealand lists statements with the account holder’s name and three months of transactions. Explain deposits over NZD 2,000 and repeated smaller deposits. If a parent recently closed a fixed deposit, keep the closure advice and matching bank credit so the source can be traced."
+          ],
+          "sources": [
+            [
+              "Auckland · Apply for postgraduate study",
+              "https://www.auckland.ac.nz/en/study/applications-and-admissions/how-to-apply/postgraduate-admission/postgraduate-applications.html"
+            ],
+            [
+              "Immigration New Zealand · Living funds and bank evidence",
+              "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/student-fund-requirements/"
+            ]
+          ]
+        },
+        {
+          "title": "What should I resolve before paying?",
+          "paragraphs": [
+            "Compare the point total on the offer with the route you budgeted for. If you expected 180 points and received 240, ask for the reason, the course sequence and the amount payable in each remaining term. Obtain the refund terms for a visa refusal or delayed start in writing.",
+            "An offer, acceptance and course enrolment are separate steps. After you accept, follow the enrolment instructions and confirm your required first-semester classes have places. Keep the offer and tuition receipt with your visa records."
+          ],
+          "sources": [
+            [
+              "Auckland · Apply for postgraduate study",
+              "https://www.auckland.ac.nz/en/study/applications-and-admissions/how-to-apply/postgraduate-admission/postgraduate-applications.html"
+            ],
+            [
+              "Immigration New Zealand · Fee Paying Student Visa",
+              "https://www.immigration.govt.nz/visas/fee-paying-student-visa/"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "steps": [
+    [
+      "Compare courses",
+      "Check eligibility",
+      "Estimate costs"
+    ],
+    [
+      "Where to apply",
+      "Prepare documents",
+      "Review your offer"
+    ]
+  ]
+}

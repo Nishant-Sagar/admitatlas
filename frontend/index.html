@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdmitAtlas</title>
+<link rel="icon" href="/icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#24221f;background:radial-gradient(#cecabe 1px,transparent 1px) 0 0/16px 16px,#f2f0e8;font:16px Arial,sans-serif}
+header,nav,section,footer{display:flex;align-items:center;gap:12px}
+header{background:#fffdf5;border-bottom:2px solid;padding:12px 5%}strong{font:bold 23px monospace;letter-spacing:-1.4px;margin-right:auto}
+button,a{cursor:pointer;color:inherit;font:bold 15px Arial;background:#fffdf5;border:2px solid;border-radius:6px;padding:12px 18px;box-shadow:2px 3px #24221f;text-decoration:none;display:inline-block}
+button:hover,a:hover{background:#ffdf88;transform:translateY(-2px)}
+main{width:min(1140px,93%);margin:34px auto}
+nav{gap:5px;align-items:end}nav button{border-radius:9px 9px 0 0;box-shadow:none;background:#deddd6;border-bottom:none;padding:13px 24px}
+nav [aria-pressed=true]{background:#fff3d0;position:relative;top:2px;padding-bottom:17px;z-index:1}
+article,dialog{border:2px solid;border-radius:0 10px 10px 10px;box-shadow:4px 5px;background:#fffdf6;overflow:hidden}
+.hero.abroad{--scene:url(/abroad.webp)}.hero.abroad:before{display:none}
+.hero{background:#fff3d0 var(--scene,url(/campus.webp)) right bottom/auto 100% no-repeat;height:min(46vw,555px);display:flex;justify-content:center;flex-direction:column;align-items:start;padding:0 5%;border-bottom:2px solid}
+small,footer{font:bold 13px monospace;letter-spacing:1px}
+h1{font:900 clamp(42px,6vw,78px)/.98 Arial;letter-spacing:-.065em;margin:20px 0 0}
+em{color:#d94915;font-style:normal}
+p{line-height:1.55;font-size:18px}.hero p{max-width:40%;margin:20px 0 26px}
+.primary{background:#ff743d;padding:15px 22px;font-size:17px}
+section{padding:26px 3% 16px;justify-content:space-between}h2{margin:0;letter-spacing:-1px}
+footer{margin:18px 0;color:#57534c}dialog{width:min(480px,92%);padding:30px;border-radius:10px;color:inherit;max-height:90vh;overflow:auto}dialog::backdrop{background:#17152388}#close{float:right;padding:5px 10px;margin-left:10px}label{display:block;padding:16px 0;border-bottom:1px solid #ccc}input{accent-color:green}
+@media(max-width:900px){.hero p{font-size:16px;margin:12px 0}.hero{height:auto;min-height:50vw;padding-block:24px;background-size:contain}#cards{gap:9px}}
+@media(max-width:740px){.hero{height:auto;padding:32px 6% 72%;background-image:linear-gradient(#fff3d0 0%,transparent 18%),var(--scene,url(/campus.webp));background-size:100% 73vw,145% auto}.hero p{max-width:100%;margin:18px 0}nav button{padding:12px 9px;font-size:14px}nav{gap:2px}strong{font-size:18px}header button{padding:9px;font-size:13px}main{margin-top:20px}section{padding:22px 5%}h2{font-size:21px}small{font-size:11px}h1{font-size:min(13vw,68px)}}
+</style><link rel="stylesheet" href="/desktop.css?v=21">
+<header><strong><a href="https://admitatlas.co.in/">🦊 AdmitAtlas</a></strong><button id="quickResources" aria-label="Resources" title="Resources" onclick="location.href='/resources/'">📚</button><button id="quickServices" aria-label="Services" title="Services" onclick="location.href='/services/'">💼</button><button id="quickGames" aria-label="Games" onclick="location.href='/games/'">🎮</button><button id="plan">☑ My checklist</button><button id="contact" style="background:#ff824b">Get counselling</button></header>
+<div id="desk" role="region" aria-label="admitatlas desktop">
+ <button data-tab="0"><span>🇮🇳</span>Study in India</button>
+ <button data-tab="1"><span>🌍</span>Study abroad</button>
+ <button style="--folder:#9ce4de" onclick="location.href='/resources/'"><span>📚</span>Resources</button>
+ <button style="--folder:#b7b2ff" onclick="location.href='/services/'"><span>💼</span>Services</button>
+ <button style="--folder:#ff9fc3"  onclick="location.href='/games/'"><span>🎮</span>Games</button>
+ <button id="tasks"><span>📋</span>My checklist</button>
+ <button id="request"><span>✉️</span>Get counselling</button>
+ <button popovertarget="papers"><span>🎨</span>Wallpaper</button>
+</div>
+<div id="papers" popover>
+ <h2>Wallpaper</h2>
+ <button data-paper="paper">Paper</button><button data-paper="campus">Campus</button>
+ <button data-paper="abroad">Study abroad</button><button data-paper="lake">Alpine lake</button>
+ <button data-paper="twilight">Twilight</button><button data-paper="blossom">Cherry blossom</button>
+ <button data-paper="sky">Sky</button><button data-paper="mint">Mint</button>
+</div>
+<button id="resume" hidden></button>
+<main><div class="titlebar"><nav><button>🇮🇳　Study in India</button><button>🌍　Study abroad</button></nav>
+<div class="controls">
+ <button id="hideGuide" title="Minimise to desktop" aria-label="Minimise guides">−</button>
+ <button id="expandGuide" title="Maximise guides" aria-label="Maximise guides">□</button>
+ <button id="exitGuide" title="Close to desktop" aria-label="Close guides">×</button>
+</div></div>
+<article><div class="hero"><small>✦ STUDENT GUIDE / 01</small><h1><!--h1--></h1><p><!--intro--></p><button class="primary">Get started　→</button></div>
+<section><h2>Explore guides</h2><small id="count"></small></section><div id="cards"></div><div id="handbook"><!--guide--></div></article>
+<!--links-->
+<footer>● admitatlas OS　 v1.0</footer></main>
+<button hidden id="restore">▣ Restore window</button><dialog><div id="bar">🦊 AdmitAtlas<button id="min" aria-label="Minimise">−</button><button id="max" aria-label="Toggle size">□</button><button id="close" aria-label="Close">×</button></div><div id="detail"></div></dialog>
+<script src="/guidance.js?v=2"></script><script src="/converter.js?v=2"></script><script src="/destinations.js?v=6"></script><script>
+const $=s=>document.querySelector(s), modal=$('dialog'), tabs=document.querySelectorAll('nav button')
+let data,key,rows,done
+function render(i){
+ modal.close();restore.hidden=true
+ key=i?'Abroad':'India'
+ $(".hero").classList.toggle('abroad',i===1)
+ rows=data[key]
+ document.querySelectorAll('.hero h1,.hero p,#cards').forEach(el=>{
+  el.classList.remove('enter')
+  void el.offsetWidth
+  el.classList.add('enter')
+ })
+ done=JSON.parse(localStorage.getItem(key==='India'?'questIndiaProgrammes':'questAbroad')||'[false,false,false]')
+ tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j))
+ $('.hero small').textContent='✦ STUDENT GUIDE / 0'+(i+1)
+ $('h1').innerHTML=(i?'Study':'Study in')+' <br><em>'+key+'.</em>'
+ $('.hero p').textContent=i?'Compare six destinations, estimate costs and prepare your applications.':'Get admission counselling and explore management quota options for engineering, medical and MBA programmes.'
+ $('#cards').innerHTML=rows.map(([icon,title],j)=>`<button onclick="guide(${j})"><span>${icon}</span> ${title}</button>`).join('')
+ guide(0,false)
+ progress()
+}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+let routing=false
+function syncUrl(j,k,replace=false){
+ if(routing)return
+ const parts=[key,rows[j][1],...(key==='Abroad'&&j?[country]:[]),rows[j][3][k][0]]
+ const path='/'+parts.map(slug).join('/')
+ if(path!==location.pathname)history[replace?'replaceState':'pushState'](null,'',path)
+ setMeta()
+}
+function setMeta(){
+ const meta=data.seo[location.pathname]
+ if(!meta)return
+ document.title=meta[0]
+ $('meta[name=description]')?.setAttribute('content',meta[1])
+ $('link[rel=canonical]')?.setAttribute('href','https://admitatlas.co.in'+location.pathname)
+}
+function openRoute(scroll=false){
+ const old='/'+location.hash.slice(1)
+ if(old!=='/'&&data.seo[old])history.replaceState(null,'',old)
+ const [track,card,...rest]=location.pathname.slice(1).split('/')
+ routing=true
+ render(track==='abroad'?1:0)
+ if(track==='abroad'&&rest.length===2){
+  const name=Object.keys(data.countries).find(name=>slug(name)===rest[0])
+  if(name)selectCountry(name)
+ }
+ const j=rows.findIndex(row=>slug(row[1])===card)
+ if(j>=0){
+  guide(j,scroll)
+  const k=rows[j][3].findIndex(part=>slug(part[0])===rest.at(-1))
+  if(k>=0)readTopic(j,k)
+ }
+ routing=false
+ setMeta()
+}
+window.addEventListener('popstate',()=>{
+ if(!data)return
+ resume.hidden=true
+ guides.hidden=false
+ openRoute()
+})
+function progress(){$('#count').textContent=done.filter(Boolean).length+' / 3 DONE'}
+function guide(j,scroll=false){
+ const parts=rows[j][3]
+ document.querySelectorAll('#cards button').forEach((el,k)=>el.setAttribute('aria-pressed',j===k))
+ const flags=['🇺🇸','🇬🇧','🇨🇦','🇦🇺','🇮🇪','🇳🇿']
+ $('#handbook').innerHTML=`<div id="topics">${parts.map(([name,,link],k)=>`<button onclick="readTopic(${j},${k})">${key==='Abroad'&&link?flags[k]:'0'+(k+1)}　${name}</button>`).join('')}</div><div id="reader" aria-live="polite"></div>`
+ readTopic(j,key==='Abroad'&&j===0?Math.max(0,parts.findIndex(part=>part[0]===country)):0)
+ if(scroll)$('#cards').scrollIntoView({block:'start'})
+}
+function resourceLink([label,href]){
+ return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
+}
+function readTopic(j,k){
+ const abroad=key==='Abroad'
+ const picking=abroad&&j===0
+ if(picking){modal.close();restore.hidden=true} if(picking)selectCountry(rows[0][3][k][0])
+ const [,,sub,parts,resource,url]=rows[j]
+ const [heading,copy,link,extra]=parts[k]
+ const [label,href]=picking?[country+' study resources',link]:abroad?resources[country][j-1]:[]
+ document.querySelectorAll('#topics button').forEach((el,i)=>el.setAttribute('aria-pressed',i===k))
+ $('#reader').innerHTML=`<small>${sub} · ${k+1}/${parts.length}</small>
+ <h2>${heading}</h2><p>${copy.split('\n\n').join('</p><p>')}</p>
+ ${picking?resourceLink(['Read the full '+country+' guide','/guides/abroad/'+slug(country)+'/']):''}
+ ${abroad&&!picking?data.references[country][3*(j-1)+k].map(resourceLink).join(''):''}
+ ${abroad&&j===1&&k===2?'<div id="budget"></div><div id="converter"></div>':nextAction(abroad,j,k)}
+ ${abroad?'':`<aside class="assistance"><button onclick="leadForm(false,${j},${k})">${k===1?'Ask about management quota':'Request counselling'} →</button><p>Rules vary by state, college and admission year. We help with applications. Only the authorised body can allot a seat.</p></aside>`}
+ ${abroad?resourceLink([label,href]):`<div class="india-links">
+ <h3>${['Entrance exams and counselling','State admission portals','Documents and financial guidance'][k]}</h3>
+ ${link.map(resourceLink).join('')}
+ <details><summary>${k===1?'Entrance exams and counselling':'State admission portals'}</summary>
+ ${extra.map(resourceLink).join('')}</details></div>`}
+ ${abroad&&country==='Canada'&&j<2?`<a href="${resources.Canada[1][1]}" target="_blank" rel="noopener noreferrer">Canada.ca school selection guide ↗</a>`:''}
+ ${abroad&&j===2?`<aside class="assistance"><h3>Want us to fill out your application?</h3>
+ <p>Tell us your course and university. We’ll prepare the forms on your behalf and send them to you for review before submission.</p>
+ <button onclick="leadForm(true)">Apply through admitatlas →</button></aside>`:''}
+ ${abroad&&!picking?'<button class="switch" onclick="guide(0)">← Change destination</button>':''}
+ <div class="actions"><label><input type="checkbox" data-index="${j}" ${done[j]?'checked':''}> Guide complete</label>
+ <button onclick="${picking?"guide(1)":k+1<parts.length?'readTopic('+j+','+(k+1)+')':j<2?'guide('+(j+1)+')':'leadForm()'}">${picking?"Course selection":k+1<parts.length?'Next':j<2?'Next guide':'Get counselling'} →</button></div>`
+ syncUrl(j,k)
+ if($('#converter')){budget($('#budget'),currencies[country]);mountConverter($('#converter'),country)}
+}
+$('#plan').onclick=()=>{
+ $('#detail').innerHTML='<h2>'+(key==='Abroad'?country:key)+' checklist</h2>'+rows.map((r,j)=>`<label><input type="checkbox" data-index="${j}" ${done[j]?'checked':''}> ${r[2]}</label>`).join('')+'<p>Saved on this device.</p>'
+ show()
+}
+document.onchange=e=>{if(!e.target.hasAttribute("data-index"))return;if(e.target.checked)celebrate();done[e.target.dataset.index]=e.target.checked;localStorage.setItem(progressKey(),JSON.stringify(done));document.querySelectorAll('[data-index]').forEach(box=>box.checked=done[box.dataset.index]);progress()}
+$('#close').onclick=()=>modal.close()
+$('.primary').onclick=()=>guide(Math.max(0,done.indexOf(false)),true)
+tabs.forEach((t,i)=>t.onclick=()=>render(i))
+window.addEventListener('DOMContentLoaded',()=>fetch('/api/guides').then(r=>r.json()).then(d=>{data=d;const target=new URLSearchParams(location.search).get('destination')
+ if(Object.hasOwn(d.countries,target)){country=target;routing=true;render(1);guide(1,true);routing=false;syncUrl(1,0,true)}
+ else openRoute(true)}).catch(()=>$('#cards').textContent='Unable to load guides. Please refresh.'))
+</script><script src="/desktop.js?v=11"></script></html>

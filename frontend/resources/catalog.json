@@ -1,0 +1,142 @@
+[
+  {
+    "title": "Statement of Purpose (SOP)",
+    "issuer": "AdmitAtlas",
+    "group": "Templates",
+    "kind": "DOCX",
+    "url": "/resources/templates/sop.docx"
+  },
+  {
+    "title": "Letter of Recommendation (LOR)",
+    "issuer": "AdmitAtlas",
+    "group": "Templates",
+    "kind": "DOCX",
+    "url": "/resources/templates/lor.docx"
+  },
+  {
+    "title": "Student Resume / CV",
+    "issuer": "AdmitAtlas",
+    "group": "Templates",
+    "kind": "DOCX",
+    "url": "/resources/templates/resume.docx"
+  },
+  {
+    "title": "Scholarship Essay",
+    "issuer": "AdmitAtlas",
+    "group": "Templates",
+    "kind": "DOCX",
+    "url": "/resources/templates/scholarship.docx"
+  },
+  {
+    "title": "Internship Cover Letter",
+    "issuer": "AdmitAtlas",
+    "group": "Templates",
+    "kind": "DOCX",
+    "url": "/resources/templates/cover-letter.docx"
+  },
+  {
+    "title": "Recommendation Request Email",
+    "issuer": "AdmitAtlas",
+    "group": "Templates",
+    "kind": "DOCX",
+    "url": "/resources/templates/request.docx"
+  },
+  {
+    "title": "JEE Main syllabus · 2027",
+    "issuer": "NTA",
+    "group": "Engineering",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf",
+    "source": "https://jeemain.nta.nic.in/",
+    "kind": "PDF"
+  },
+  {
+    "title": "JEE Main information bulletin · 2027",
+    "issuer": "NTA",
+    "group": "Engineering",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+    "source": "https://jeemain.nta.nic.in/",
+    "kind": "PDF"
+  },
+  {
+    "title": "JEE Main FAQs · 2027",
+    "issuer": "NTA",
+    "group": "Engineering",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611201718701424.pdf",
+    "source": "https://jeemain.nta.nic.in/",
+    "kind": "PDF"
+  },
+  {
+    "title": "Seat allocation rules · 2026",
+    "issuer": "JoSAA",
+    "group": "Engineering",
+    "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+    "source": "https://josaa.nic.in/information-bulletin/",
+    "kind": "PDF"
+  },
+  {
+    "title": "Certificate forms and undertakings",
+    "issuer": "JoSAA",
+    "group": "Engineering",
+    "url": "https://josaa.nic.in/document-category/certificate-formats/",
+    "kind": "Web"
+  },
+  {
+    "title": "NEET UG information bulletin · 2026",
+    "issuer": "NTA",
+    "group": "Medical",
+    "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf",
+    "source": "https://neet.nta.nic.in/",
+    "kind": "PDF"
+  },
+  {
+    "title": "Revised UG counselling bulletin · 2026",
+    "issuer": "MCC",
+    "group": "Medical",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/20260820667831297.pdf",
+    "source": "https://mcc.nic.in/document/revised-ug-counselling-2026-information-bulletin-dated-20-08-2026/",
+    "kind": "PDF"
+  },
+  {
+    "title": "CMAT information bulletin · 2027",
+    "issuer": "NTA",
+    "group": "MBA",
+    "url": "https://cdnbbsr.s3waas.gov.in/s3a381c2c35c9157f6b67fd07d5a200ae1/uploads/2026/11/202611251159357847.pdf",
+    "source": "https://cmat.nta.nic.in/",
+    "kind": "PDF"
+  },
+  {
+    "title": "MBA admission guidelines · Gujarat",
+    "issuer": "ACPC",
+    "group": "MBA",
+    "url": "https://gujacpc.admissions.nic.in/instructions-guidelines-mba-mca/",
+    "kind": "Web"
+  },
+  {
+    "title": "CAT 2026 notices and registration",
+    "issuer": "Indian Institutes of Management",
+    "group": "MBA",
+    "kind": "Web",
+    "url": "https://iimcat.ac.in/"
+  },
+  {
+    "title": "UK student visa documents",
+    "issuer": "GOV.UK",
+    "group": "Study abroad",
+    "url": "https://www.gov.uk/student-visa/documents-you-must-provide",
+    "kind": "Web"
+  },
+  {
+    "title": "Canada study permit documents",
+    "issuer": "IRCC",
+    "group": "Study abroad",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html",
+    "kind": "Web"
+  },
+  {
+    "title": "Australia student visa checklist",
+    "issuer": "Department of Home Affairs",
+    "group": "Study abroad",
+    "url": "https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool",
+    "kind": "Web"
+  }
+]

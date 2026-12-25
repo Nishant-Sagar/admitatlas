@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin sign in · AdmitAtlas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100dvh;padding:24px 16px;color:#25231f;background:radial-gradient(#cecabe 1px,transparent 1px) 0 0/16px 16px,#f5f3eb;font:16px/1.5 system-ui,sans-serif}
+main{width:min(100%,420px);min-width:0;background:#fffdf6;border:2px solid;border-radius:12px;box-shadow:5px 6px;overflow:hidden}
+header{background:#ffda85;padding:16px 22px;font:bold 21px monospace;border-bottom:2px solid}
+form{padding:clamp(20px,6vw,32px)}
+h1{font-size:30px;letter-spacing:-1px;margin:0 0 20px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input,button{width:100%;padding:12px;font:inherit;color:inherit;border:2px solid;border-radius:7px}
+button{margin-top:20px;background:#ff8755;box-shadow:2px 3px;font-weight:bold;cursor:pointer}
+button:hover{background:#ff9b71}
+p{color:#9a2918;margin:16px 0 0}
+p:empty{display:none}
+</style>
+<main>
+<header>AdmitAtlas</header>
+<form method="post" action="/admin/login">
+<h1>Admin sign in</h1>
+<label for="username">Admin ID</label>
+<input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="password">Password</label>
+<input id="password" name="password" type="password" autocomplete="current-password" required>
+<p role="alert"><!-- error --></p>
+<button>Sign in →</button>
+</form>
+</main>
+</html>
