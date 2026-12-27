@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AdmitAtlas</title>
-<link rel="icon" href="/icon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#24221f;background:radial-gradient(#cecabe 1px,transparent 1px) 0 0/16px 16px,#f2f0e8;font:16px Arial,sans-serif}
 header,nav,section,footer{display:flex;align-items:center;gap:12px}
@@ -24,7 +24,7 @@ footer{margin:18px 0;color:#57534c}dialog{width:min(480px,92%);padding:30px;bord
 @media(max-width:900px){.hero p{font-size:16px;margin:12px 0}.hero{height:auto;min-height:50vw;padding-block:24px;background-size:contain}#cards{gap:9px}}
 @media(max-width:740px){.hero{height:auto;padding:32px 6% 72%;background-image:linear-gradient(#fff3d0 0%,transparent 18%),var(--scene,url(/campus.webp));background-size:100% 73vw,145% auto}.hero p{max-width:100%;margin:18px 0}nav button{padding:12px 9px;font-size:14px}nav{gap:2px}strong{font-size:18px}header button{padding:9px;font-size:13px}main{margin-top:20px}section{padding:22px 5%}h2{font-size:21px}small{font-size:11px}h1{font-size:min(13vw,68px)}}
 </style><link rel="stylesheet" href="/desktop.css?v=21">
-<link rel="stylesheet" href="/support.css"><header><strong><a href="https://admitatlas.co.in/">🦊 AdmitAtlas</a></strong><button id="quickResources" aria-label="Resources" onclick="location.href='/resources/'">📚<span>Resources</span></button><button id="quickServices" aria-label="Services" onclick="location.href='/services/'">💼</button><button id="quickGames" aria-label="Games" onclick="location.href='/games/'">🎮</button><button id="contact" style="background:#ff824b">Get counselling</button></header>
+<link rel="stylesheet" href="/support.css"><header><strong><a href="/"><img src="/icon.png?v=fox" width="36" height="36" alt="" style="vertical-align:middle"> AdmitAtlas</a></strong><button id="quickResources" aria-label="Resources" onclick="location.href='/resources/'">📚<span>Resources</span></button><button id="quickServices" aria-label="Services" onclick="location.href='/services/'">💼</button><button id="quickGames" aria-label="Games" onclick="location.href='/games/'">🎮</button><button id="contact" style="background:#ff824b">Get counselling</button></header>
 <div id="desk" role="region" aria-label="admitatlas desktop">
  <button data-tab="0"><span>🇮🇳</span>Study in India</button>
  <button data-tab="1"><span>🌍</span>Study abroad</button>
@@ -57,7 +57,7 @@ footer{margin:18px 0;color:#57534c}dialog{width:min(480px,92%);padding:30px;bord
 <section><h2>Explore guides</h2><a class="blog-entry" href="/blog/">📒 Blog</a><small id="count"></small></section><div id="cards"></div><div id="handbook"><!--guide--></div></article>
 <!--links-->
 <footer class="atlas-footer" aria-label="Information and support"><a href="/about/">About AdmitAtlas</a><a href="/contact/">Contact us</a><a href="/faq/">FAQs</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/cancellation-refund/">Cancellation &amp; Refund</a></footer></main>
-<button hidden id="restore">▣ Restore window</button><dialog><div id="bar">🦊 AdmitAtlas<button id="min" aria-label="Minimise">−</button><button id="max" aria-label="Toggle size">□</button><button id="close" aria-label="Close">×</button></div><div id="detail"></div></dialog>
+<button hidden id="restore">▣ Restore window</button><dialog><div id="bar"><img src="/icon.png?v=fox" width="24" height="24" alt="" style="vertical-align:middle"> AdmitAtlas<button id="min" aria-label="Minimise">−</button><button id="max" aria-label="Toggle size">□</button><button id="close" aria-label="Close">×</button></div><div id="detail"></div></dialog>
 <script src="/guidance.js?v=5"></script><script src="/converter.js?v=3"></script><script src="/destinations.js?v=8"></script><script>
 const $=s=>document.querySelector(s), modal=$('dialog'), tabs=document.querySelectorAll('nav button')
 let data,key,rows,done
@@ -94,7 +94,20 @@ function setMeta(){
  if(!meta)return
  document.title=meta[0]
  $('meta[name=description]')?.setAttribute('content',meta[1])
- $('link[rel=canonical]')?.setAttribute('href','https://admitatlas.co.in'+location.pathname)
+ const canonical='https://admitatlas.co.in'+location.pathname
+ $('link[rel=canonical]').href=canonical
+ for(const [field,value] of Object.entries({title:meta[0],description:meta[1],url:canonical})){
+  $(`meta[property="og:${field}"]`).content=value
+ }
+ const script=$('script[type="application/ld+json"]')
+ const schema=JSON.parse(script.textContent)
+ const graph=schema['@graph'].filter(item=>item['@type']!=='BreadcrumbList')
+ Object.assign(graph.find(item=>item['@type']==='WebPage'),{url:canonical,name:meta[0],description:meta[1]})
+ if(location.pathname!=='/')graph.push({'@type':'BreadcrumbList',itemListElement:[
+  {'@type':'ListItem',position:1,name:'Home',item:'https://admitatlas.co.in/'},
+  {'@type':'ListItem',position:2,name:meta[0].split(' | ')[0],item:canonical}
+ ]})
+ script.textContent=JSON.stringify({...schema,'@graph':graph})
 }
 function openRoute(scroll=false){
  const old='/'+location.hash.slice(1)
@@ -147,7 +160,7 @@ function readTopic(j,k){
  <h2>${heading}</h2>
  ${abroad?'<p><strong>'+rows[0][3].find(item=>item[0]===country)[3]+'</strong></p>':''}<p>${copy.split('\n\n').join('</p><p>')}</p>
  ${abroad?`<div class="session"><button onclick="leadForm()">Free 1-to-1 counselling →</button><span>Discuss your shortlist, eligibility and budget for ${country} with a counsellor.</span></div>`:''}
- ${picking?resourceLink(['Read the full '+country+' guide','/guides/abroad/'+slug(country)+'/']):''}
+ ${resourceLink(abroad?['Read the full '+country+' guide','/guides/abroad/'+slug(country)+'/']:['Read the full '+rows[j][1]+' guide','/guides/india/'+slug(rows[j][1])+'/'])}
  ${refs.map(resourceLink).join('')}
  ${abroad&&j===1&&k===2?'<div id="budget"></div><div id="converter"></div>':nextAction(abroad,j,k,abroad&&!picking?data.actions[country][sectionIndex]:null)}
  ${abroad?'':`<aside class="assistance"><button onclick="leadForm(false,${j},${k})">${k===1?'Ask about management quota':'Request counselling'} →</button><p>Rules vary by state, college and admission year. We help with applications. Only the authorised body can allot a seat.</p></aside>`}

@@ -72,13 +72,34 @@ def guide_links(pages):
     return (
         '<nav id="allguides" aria-label="All guides">'
         f"<div><h2>Study in India</h2><ul>{india}</ul></div><div><h2>Study abroad</h2>{abroad}</div>"
-        '<div><h2>More</h2><ul><li><a href="/resources/">Resources &amp; templates</a></li><li><a href="/services/">Services</a></li><li><a href="/games/">Study break games</a></li></ul></div></nav>'
+        '<div><h2>More</h2><ul><li><a href="/resources/">Resources &amp; templates</a></li><li><a href="/services/">Services</a></li><li><a href="/blog/">Student handbook and blog</a></li><li><a href="/games/">Study break games</a></li></ul></div></nav>'
     )
 
 
+def social_schema(url, title, description, kind="WebPage", **extra):
+    entity = {"@context": "https://schema.org", "@type": kind, "name": title,
+              "url": url, "description": description, "inLanguage": "en-IN",
+              "isPartOf": {"@type": "WebSite", "url": SITE + "/", "name": "AdmitAtlas"},
+              "publisher": {"@type": "Organization", "name": "AdmitAtlas", "url": SITE + "/"},
+              **extra}
+    encoded = json.dumps(entity, ensure_ascii=False).replace("<", "\\u003c")
+    return f"""<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(description)}">
+<meta property="og:url" content="{escape(url)}">
+<meta property="og:type" content="{'article' if kind=='BlogPosting' else 'website'}">
+<meta property="og:image" content="{SITE}/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{encoded}</script>"""
+
+
 def structured_data(path, page):
-    organisation = {"@type": "Organization", "@id": SITE + "/#organization", "name": "AdmitAtlas", "url": SITE + "/", "logo": SITE + "/icon.png"}
+    organisation = {"@type": "Organization", "@id": SITE + "/#organization", "name": "AdmitAtlas", "url": SITE + "/", "logo": SITE + "/admitatlas-logo.png"}
     graph = [organisation, {"@type": "WebSite", "name": "AdmitAtlas", "url": SITE + "/", "publisher": {"@id": organisation["@id"]}}]
+    graph[1]["@id"] = SITE + "/#site"
+    title, description = (page["title"], page["description"]) if page else HOME
+    graph.append({"@type": "WebPage", "url": SITE + path, "name": title,
+                  "description": description, "inLanguage": "en-IN",
+                  "isPartOf": {"@id": SITE + "/#site"}})
     if page:
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
@@ -99,6 +120,16 @@ def create_router(guides, reading_paths=(), reading_links=""):
         title, description = (page["title"], page["description"]) if page else HOME
         abroad = path.startswith("/abroad/")
         content = page or first
+        if abroad:
+            country = content["crumbs"][2]
+            guide = "/guides/abroad/" + slug(country) + "/"
+            sources = [next((name+" study guidance", url) for name, _, url, _ in guides["Abroad"][0][3] if name == country)]
+        else:
+            guide = "/guides/india/" + slug(content["crumbs"][1]) + "/"
+            row = next(r for r in guides["India"] if r[1] == content["crumbs"][1])
+            sources = next(t[2] for t in row[3] if t[0] == content["heading"])
+        citations = "".join(f'<li><a href="{escape(url)}">{escape(label)}</a></li>' for label,url in sources)
+        heading = escape(content["title"].split(" | ")[0])
         title, description, url = escape(title), escape(description), SITE + path
         head = f"""<title>{title}</title>
 <meta name="description" content="{description}">
@@ -115,7 +146,7 @@ def create_router(guides, reading_paths=(), reading_links=""):
             '<div class="hero">': '<div class="hero abroad">' if abroad else '<div class="hero">',
             "<!--h1-->": "Study <br><em>Abroad.</em>" if abroad else "Study in <br><em>India.</em>",
             "<!--intro-->": ABROAD_INTRO if abroad else INDIA_INTRO,
-            "<!--guide-->": f'<div id="reader"><h2>{escape(content["heading"])}</h2><p>{escape(content["copy"])}</p></div>',
+            "<!--guide-->": f'<div id="reader"><h2>{heading}</h2><p>{escape(content["copy"])}</p><a href="{guide}">Read the full guide</a><ul>{citations}</ul></div>',
             "<!--links-->": links + reading_links,
         }.items():
             html = html.replace(old, new, 1)
@@ -124,6 +155,30 @@ def create_router(guides, reading_paths=(), reading_links=""):
     @router.api_route("/", methods=["GET", "HEAD"])
     def home():
         return render("/")
+
+    @router.api_route("/services/", methods=["GET", "HEAD"])
+    def services():
+        html = (FRONTEND/"services/index.html").read_text()
+        catalog = json.loads((FRONTEND/"services/catalog.json").read_text())
+        cards = "".join(f'<article><h2>{escape(name)}</h2><p>{escape(info[1])}</p></article>' for name,info in catalog.items())
+        services = [{"@type":"Service","name":name,"description":info[1]} for name,info in catalog.items()]
+        title = "Admissions services for students in India and abroad"
+        desc = "Get feedback on your statement of purpose, CV and scholarship essays. Explore application support and request a free quote from AdmitAtlas."
+        head = f'<link rel="canonical" href="{SITE}/services/"><meta name="description" content="{desc}">'
+        head += social_schema(SITE+"/services/",title,desc,"CollectionPage",mainEntity={"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i,"item":item} for i,item in enumerate(services,1)]})
+        return HTMLResponse(html.replace("Loading services…",cards).replace("<style>",head+"<style>",1))
+
+    @router.api_route("/games/", methods=["GET", "HEAD"])
+    def games():
+        html = (FRONTEND/"games/index.html").read_text()
+        info = social_schema(SITE+"/games/","Study break games","Quizzes, Sudoku and memory games for students.","CollectionPage")
+        return HTMLResponse(re.sub('<meta property="og:type".*?<meta name="twitter:card"[^>]*>',info,html,flags=re.S))
+
+    @router.api_route("/{folder}/index.html", methods=["GET", "HEAD"])
+    def folder_index(folder: str):
+        if folder in ("services","resources","games"):
+            return RedirectResponse("/"+folder+"/",301)
+        return FileResponse(FRONTEND / "404.html", 404)
 
     @router.api_route("/index.html", methods=["GET", "HEAD"])
     def index():

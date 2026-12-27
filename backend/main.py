@@ -27,7 +27,7 @@ destination_data = json.loads(Path(__file__).with_name("destinations.json").read
 async def revalidate(request, call_next):
     response = await call_next(request)
     response.headers.setdefault("Cache-Control", "no-cache")
-    if request.url.path.startswith("/api/"):
+    if request.url.path.startswith(("/api/", "/admin", "/docs", "/redoc")) or request.url.path.endswith((".json", ".docx")) or response.status_code >= 400:
         response.headers["X-Robots-Tag"] = "noindex"
     return response
 

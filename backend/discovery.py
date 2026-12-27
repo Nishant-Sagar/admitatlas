@@ -8,7 +8,7 @@ import re
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
 
-from .seo import SITE as origin
+from .seo import SITE as origin, social_schema, summary
 from .site_pages import footer
 frontend = Path(__file__).resolve().parents[1] / "frontend"
 
@@ -19,19 +19,11 @@ def slug(text):
 
 def metadata(path, title, description, kind="WebPage"):
     url = origin + path
-    site = {"@type": "WebSite", "@id": origin + "/#site", "name": "AdmitAtlas", "url": origin + "/"}
-    schema = {"@context": "https://schema.org", "@type": kind, "url": url,
-              "name": title, "description": description, "inLanguage": "en-IN",
-              "isPartOf": site, "publisher": {"@type": "Organization",
-              "name": "AdmitAtlas", "url": origin + "/"}}
+    description = summary(description)
     return f"""<title>{escape(title)} | AdmitAtlas</title>
 <link rel="canonical" href="{escape(url)}">
 <meta name="description" content="{escape(description)}">
-<meta property="og:title" content="{escape(title)}">
-<meta property="og:description" content="{escape(description)}">
-<meta property="og:url" content="{escape(url)}">
-<meta property="og:type" content="website">
-<script type="application/ld+json">{json.dumps(schema)}</script>"""
+{social_schema(url, title, description, kind)}"""
 
 
 def link(url, title):
@@ -58,11 +50,11 @@ def reading_page(path, title, intro, sections, planner, sources, profile=None):
         content = f'<nav aria-label="In this guide"><strong>In this guide</strong><ol>{jumps}</ol></nav>' + content
     session = f'<a class="planner counselling" href="{planner}?counselling=1">Free 1-to-1 counselling →</a>' if profile else ''
     references = "".join(f'<li>{link(url, name)}</li>' for name, url in sources)
-    return f"""<!doctype html><html lang="en-IN"><meta charset="utf-8">
+    return f"""<!doctype html><html lang="en-IN"><meta charset="utf-8"><link rel="icon" type="image/png" href="/favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {metadata(path,title,description)}
 <link rel="stylesheet" href="/reading.css"><link rel="stylesheet" href="/support.css">
-<header>{link('/', '🦊 AdmitAtlas')} {link('/resources/', 'Official resources')}</header>
+<header><a href="/"><img src="/icon.png?v=fox" width="36" height="36" alt="" style="vertical-align:middle"> AdmitAtlas</a> {link('/resources/', 'Official resources')}</header>
 <script src="/reading.js?v=2" defer></script>
 <main><div class="windowbar"><strong>📖 Guide</strong>
 <button id="min" title="Minimise to desktop" aria-label="Minimise">−</button>
@@ -105,11 +97,13 @@ def build_router(data, profiles):
         register(path, body)
 
     links = '<details class="directory"><summary>Full admission guides</summary>'+''.join(directory)+'</details>'
-    @router.get('/resources/', include_in_schema=False)
+    @router.api_route('/resources/', methods=['GET','HEAD'], include_in_schema=False)
     def resources():
         catalog = json.loads((frontend/'resources/catalog.json').read_text())
         listing = ''.join('<article>'+link(item['url'],item['title'])+' · '+escape(item['issuer'])+'</article>' for item in catalog)
         html = (frontend/'resources/index.html').read_text()
-        return HTMLResponse(html.replace('<div id="files"></div>', '<div id="files">'+listing+'</div>'))
+        info = social_schema(origin+"/resources/", "Student resources", "Official admission guides and editable student templates.", "CollectionPage")
+        html = re.sub('<meta property="og:type".*?<meta name="twitter:card"[^>]*>', info, html, flags=re.S)
+        return HTMLResponse(html.replace('<div id="files"></div>' , '<div id="files">'+listing+'</div>'))
 
     return router, list(pages), links

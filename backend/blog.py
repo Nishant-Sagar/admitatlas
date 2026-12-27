@@ -11,7 +11,7 @@ from urllib.parse import parse_qs
 from fastapi import APIRouter, Request, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse
 from . import admin
-from .seo import SITE
+from .seo import SITE, social_schema
 from .site_pages import footer
 
 router = APIRouter(include_in_schema=False)
@@ -45,9 +45,11 @@ def article_text(body):
                    '<p>'+escape(line)+'</p>' for line in body.splitlines() if line.strip())
 
 
-@router.get('/blog/', response_class=HTMLResponse)
-@router.get('/blog/{slug}/', response_class=HTMLResponse)
-def read(slug: str = ''):
+@router.api_route('/blog/', methods=['GET','HEAD'], response_class=HTMLResponse)
+@router.api_route('/blog/{slug}/', methods=['GET','HEAD'], response_class=HTMLResponse)
+def read(request: Request, slug: str = ''):
+    if request.url.path == '/blog/':
+        slug = ''
     posts = published()
     current = next((p for p in posts if p['slug']==slug),None)
     if slug and not current:
@@ -78,11 +80,12 @@ def read(slug: str = ''):
         <p>{intro}</p></div><img src="/blog/fox.svg" alt="" width="180"></div>
         <div class="contents">{contents or 'No posts published yet.'}</div>"""
     url = SITE+'/blog/'+(slug+'/' if slug else '')
-    return f"""<!doctype html><html lang="en"><meta charset="utf-8">
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><link rel="icon" type="image/png" href="/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{social_schema(url,current["title"],current["body"].splitlines()[0][:160],"BlogPosting",headline=current["title"],dateModified=current["updated"].replace(" ","T")+"Z",author={"@type":"Organization","name":"AdmitAtlas","url":SITE+"/about/"},articleSection=current["category"]) if current else social_schema(url,title,intro,"Blog")}
 <title>{title} | AdmitAtlas Blog</title><meta name="description" content="{intro}">
 <link rel="canonical" href="{url}"><link rel="stylesheet" href="/blog/style.css"><link rel="stylesheet" href="/support.css">
-<header><a href="/">🦊 AdmitAtlas</a><a href="/resources/">Resources</a></header>
+<header><a href="/"><img src="/icon.png?v=fox" width="36" height="36" alt="" style="vertical-align:middle"> AdmitAtlas</a><a href="/resources/">Resources</a></header>
 <main><div class="windowbar"><strong>📒 Blog</strong><button id="min" aria-label="Minimise">−</button><button id="max" aria-label="Maximise">□</button><a id="close" href="/#desktop" aria-label="Close">×</a></div>
 <div class="layout"><aside><input id="search" type="search" placeholder="Search posts…" aria-label="Search posts">
 <a href="/blog/">Table of contents</a>{sidebar}<p hidden>No matching posts</p></aside>
@@ -105,7 +108,7 @@ def editor(request:Request, edit:str=''):
         raise HTTPException(404)
     links=''.join(f'<a href="?edit={p["slug"]}">{"Live" if p["published"] else "Draft"} · {escape(p["title"])}</a>' for p in posts)
     options=''.join(f'<option {"selected" if post and post["category"]==c else ""}>{escape(c)}</option>' for c in categories)
-    return HTMLResponse(f"""<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    return HTMLResponse(f"""<!doctype html><meta charset="utf-8"><link rel="icon" type="image/png" href="/favicon.png"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog editor</title><link rel="stylesheet" href="/blog/style.css">
 <header><a href="/admin">← Dashboard</a><a href="/blog/">View blog</a></header>
 <main class="layout"><aside><a href="/admin/blog">+ New post</a>{links}</aside>

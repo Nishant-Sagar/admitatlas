@@ -1,7 +1,7 @@
 from html import escape
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
-from .seo import SITE
+from .seo import SITE, social_schema
 
 router = APIRouter()
 pages = {
@@ -55,11 +55,12 @@ def register(slug, title, intro, sections):
     action = form if slug=='contact' else '<a class="planner" href="/contact/">Contact us →</a>'
     @router.api_route('/'+slug+'/', methods=['GET','HEAD'], include_in_schema=False)
     def page():
-        return HTMLResponse(f'''<!doctype html><html lang="en-IN"><meta charset="utf-8">
+        return HTMLResponse(f'''<!doctype html><html lang="en-IN"><meta charset="utf-8"><link rel="icon" type="image/png" href="/favicon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} | AdmitAtlas</title><meta name="description" content="{escape(intro)}">
+{social_schema(SITE+'/'+slug+'/',title,intro,{'contact':'ContactPage','about':'AboutPage'}.get(slug,'WebPage'))}
 <link rel="canonical" href="{SITE}/{slug}/"><link rel="stylesheet" href="/reading.css"><link rel="stylesheet" href="/support.css">
-<header><a href="/">🦊 AdmitAtlas</a><a href="/resources/">Official resources</a></header>
+<header><a href="/"><img src="/icon.png?v=fox" width="36" height="36" alt="" style="vertical-align:middle"> AdmitAtlas</a><a href="/resources/">Official resources</a></header>
 <main><div class="windowbar"><strong>AdmitAtlas</strong><a id="close" href="/" aria-label="Close">×</a></div>
 <article><h1>{escape(title)}</h1><p>{escape(intro)}</p>{body}{action}</article>{footer}</main></html>''')
 
